@@ -19,9 +19,15 @@ from ptd_gnn.drc_resolver import (
     JointBayesianWhitespaceOptimizer,
     RowPlacementData,
     extract_mitigating_regions,
-    generate_rc_region_adjustments,
 )
 from ptd_gnn.openroad_emitter import emit_openroad_guidance_tcl
+from ptd_gnn.placement_opt import CellPinProfile, LagrangianNetWeighter, optimize_pa_row_orientations_dp
+from ptd_gnn.routing_opt import (
+    compute_directional_rc_adjustments,
+    parse_orfs_congestion_report,
+    recommend_critical_net_ndrs,
+)
+from ptd_gnn.sta_engine import compute_congestion_detour_delays, run_numpy_sta
 from ptd_gnn.timing_area_opt import bin_violated_paths_for_opensta, select_sizing_with_area_recovery
 
 
@@ -302,6 +308,23 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
     pred_buf_cls = out["buf_probs"].argmax(dim=-1).numpy()
     pred_arc_delays = out["arc_delays"].numpy()
 
+    # Congestion-coupled Topological STA (GAT^t + f^RC detour awareness)
+    edge_lengths = feats["edge_attr"][:, 2] if feats["edge_attr"].size > 0 else np.zeros(0, dtype=np.float32)
+    detour_delays = compute_congestion_detour_delays(
+        pred_arc_delays, feats["edge_index"], edge_lengths, rc_map, feats["node_gcell"]
+    )
+    sta_res = run_numpy_sta(
+        num_nodes=len(feats["inst_names"]),
+        edge_index=feats["edge_index"],
+        arc_delays_ns=detour_delays,
+        clock_period_ns=or_cfg.clock_period_ns,
+    )
+    # Blend OpenSTA reported slacks with topological RC-detour slacks
+    blended_slacks = [
+        0.5 * float(feats["inst_slacks_ns"][i]) + 0.5 * float(sta_res.node_slack_ns[i])
+        for i in range(len(feats["inst_names"]))
+    ]
+
     pa_hotspot_flags = [
         float(pa_map.reshape(-1)[g_idx]) >= opt_cfg.hotspot_threshold for g_idx in feats["node_gcell"]
     ]
@@ -312,7 +335,7 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
         pred_drive_classes=pred_size_cls,
         available_masters_by_family=family_map,
         inst_families=inst_families,
-        pred_slacks_ns=feats["inst_slacks_ns"],
+        pred_slacks_ns=blended_slacks,
         clock_period_ns=or_cfg.clock_period_ns,
         pos_slack_downsize_ratio=opt_cfg.pos_slack_downsize_ratio,
         pa_hotspot_flags=pa_hotspot_flags,
@@ -354,6 +377,7 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
     bo_opt = JointBayesianWhitespaceOptimizer(opt_cfg)
     pa_cell_locations_dbu: Dict[str, Tuple[int, int]] = {}
     pa_padding_sites: Dict[str, Tuple[int, int]] = {}
+    pa_flip_orients: Dict[str, str] = {}
     dbu = feats["dbu"]
 
     def pa_surrogate_eval(rows: List[RowPlacementData], w_choices: List[List[int]]) -> Tuple[float, float]:
@@ -375,6 +399,24 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
         reg_rows = _build_rows_for_pa_region(reg, feats, or_cfg)
         if not reg_rows:
             continue
+        # Step 3a: Zero-displacement DP cell orientation flipping before horizontal shifts
+        for r in reg_rows:
+            profiles = [
+                CellPinProfile(
+                    inst_name=cname,
+                    width_um=w_s * r.site_width_um,
+                    left_pin_density=0.7 if idx % 2 == 0 else 0.4,
+                    right_pin_density=0.4 if idx % 2 == 0 else 0.7,
+                    internal_wl_bias=0.0,
+                    current_orient="R0",
+                    is_fixed=r.fixed_mask[idx],
+                )
+                for idx, (cname, w_s) in enumerate(zip(r.cell_names, r.cell_widths_sites))
+            ]
+            for flip_dec in optimize_pa_row_orientations_dp(profiles, r.w_init[1:-1]):
+                pa_flip_orients[flip_dec.inst_name] = flip_dec.new_orient
+
+        # Step 3b: PA-2+ Joint BO whitespace perturbation
         opt_sites = bo_opt.optimize_region(reg_rows, pa_surrogate_eval)
         for r in reg_rows:
             y_dbu = int(round(r.y_um * dbu))
@@ -390,11 +432,23 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
         for e_i in range(feats["edge_index"].shape[1]):
             u = int(feats["edge_index"][0, e_i])
             v = int(feats["edge_index"][1, e_i])
-            slk_est = feats["inst_slacks_ns"][v] - 0.15 * float(pred_arc_delays[e_i])
+            slk_est = blended_slacks[v]
             if slk_est < 0.0:
                 path_tuples.append((feats["inst_names"][u], feats["inst_names"][v], slk_est))
     path_groups = bin_violated_paths_for_opensta(path_tuples, or_cfg.clock_period_ns, m_cfg.num_path_groups)
-    rc_boxes = generate_rc_region_adjustments(rc_regions, opt_cfg)
+
+    # Directional layer-selective RC-2++ adjustments + critical-net NDRs
+    h_rudy = feats["rc_grid"][0, 0]
+    v_rudy = feats["rc_grid"][0, 1]
+    layer_stats = parse_orfs_congestion_report(args.congestion_rpt) if args.congestion_rpt else {}
+    rc_boxes = compute_directional_rc_adjustments(
+        rc_regions, h_rudy, v_rudy, or_cfg.gcell_size_um, feats["core_origin"], layer_stats=layer_stats
+    )
+    net_names = [ns[0] for ns in feats["net_specs"]]
+    net_slacks = [blended_slacks[ns[2]] for ns in feats["net_specs"]]
+    net_rc = [float(rc_map.reshape(-1)[feats["node_gcell"][ns[2]]]) for ns in feats["net_specs"]]
+    ndr_rec = recommend_critical_net_ndrs(net_names, net_slacks, net_rc, or_cfg.clock_period_ns)
+    LagrangianNetWeighter().update(net_names, net_slacks, net_rc, or_cfg.clock_period_ns)
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -407,12 +461,15 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
         pa_padding_sites=pa_padding_sites,
         rc_adjustments=rc_boxes,
         or_cfg=or_cfg,
+        pa_flip_orients=pa_flip_orients,
+        ndr_rec=ndr_rec,
     )
+    print(f"[PTD-GNN-OpenROAD] STA Estimate: WNS={sta_res.wns_ns:.3f} ns, TNS={sta_res.tns_ns:.3f} ns, NVP={sta_res.nvp}")
     print(f"[PTD-GNN-OpenROAD] Emitted guidance Tcl: {pre_dpl_tcl}")
     print(f"[PTD-GNN-OpenROAD] Emitted RC adj Tcl:   {rc_adj_tcl}")
     print(
         f"[PTD-GNN-OpenROAD] Sizing={len(sizing_decisions)}, BufTrees={len(buffer_plans)}, "
-        f"PA_regions={len(pa_regions)}, RC_regions={len(rc_regions)}, PathGroups={len(path_groups)}"
+        f"Flips={len(pa_flip_orients)}, PA_regions={len(pa_regions)}, RC_regions={len(rc_regions)}, PathGroups={len(path_groups)}"
     )
 
 
@@ -423,5 +480,6 @@ if __name__ == "__main__":
     parser.add_argument("--lib", action="append", required=True)
     parser.add_argument("--sdc", required=True)
     parser.add_argument("--checkpoint", default="")
+    parser.add_argument("--congestion-rpt", default="")
     parser.add_argument("--out-dir", default="results")
     run_openroad_optimization(parser.parse_args())
