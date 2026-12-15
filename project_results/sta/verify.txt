@@ -1,0 +1,6 @@
+[PASS] Paper 2 Fig. 6 Perturbation Graph: matched all 6 exact encodings.
+[PASS] Buffer Matrix Decode: naive=9 bufs -> Steiner+RC-aware=5 bufs (area_delta=6.20, suppressed=0).
+[PASS] Joint BO vs PA-only BO: critical-path cell displacement = 0 sites (ours) vs 3 sites (Paper 2 PA-only).
+[PASS] OpenROAD Tcl guidance & RC adjustment scripts validated with tclsh.
+
+ALL VERIFICATION CHECKS PASSED.

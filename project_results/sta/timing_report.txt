@@ -1,0 +1,23 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /home/sam/EDA/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /home/sam/EDA/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+Signal 11 received
+Stack trace:
+ 0# 0x22394ef in handler()
+ 1# 0x76ac54645cb0 in ??
+ 2# 0x67e6982 in sta::Sta::readLiberty()
+ 3# 0x22bd7f1 in _wrap_read_liberty_cmd()
+ 4# 0x696dce3 in Tcl_EvalObjv
+ 5# 0x696f3a3 in TclEvalEx
+ 6# 0x6a605a2 in Tcl_FSEvalFileEx
+ 7# 0x223bda3 in evalTclFile()
+ 8# 0x223b16f in ord::tclInit()
+ 9# 0x2239812 in ord::tclAppInit()
+10# 0x6a7b97c in Tcl_MainEx
+11# 0x2239457 in main
+12# 0x76ac5462a601 in ??
+13# 0x76ac5462a718 in __libc_start_main
+14# 0x2238c2a in _start

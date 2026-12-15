@@ -1,0 +1,19 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 12 thread(s).
+read_liberty ./objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1796907963-3ecc2bdd.blib
+read_db ./results/sky130hd/alu32/base/5_2_route.odb
+read_sdc ./results/sky130hd/alu32/base/5_2_route.sdc
+source /home/sam/EDA/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+filler_placement "sky130_fd_sc_hd__fill_1 sky130_fd_sc_hd__fill_2 sky130_fd_sc_hd__fill_4 sky130_fd_sc_hd__fill_8"
+[INFO DPL-0001] Placed 2450 filler instances.
+Design area 10177 um^2 45% utilization.
+write_sdc -no_timestamp ./results/sky130hd/alu32/base/5_3_fillcell.sdc
+write_db ./results/sky130hd/alu32/base/5_3_fillcell.odb
+Elapsed time: 0:00.89[h:]min:sec. CPU time: user 0.71 sys 0.17 (99%). Peak memory: 116552KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_3_fillcell           .odb          0        1     0.99      113 466140ba2d
+5_3_fillcell           .sdc                                       82eee7e4a2

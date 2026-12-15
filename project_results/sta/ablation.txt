@@ -1,0 +1,3 @@
+ALU_32_LowUtil       | Sizing dArea: P1=+97.80 vs Ours=+67.40 | Bufs: P1=209 vs Ours=180 (-13.9%) | BufArea: P1=261.8 vs Ours=226.8 (-13.4%) | CritDisp(um): P2=3.31 vs Ours=0.41 (-87.5%) | WL_delta(um): P2=+2.30 vs Ours=-0.46 | RC_adj=5
+PA_Dense_Regime      | Sizing dArea: P1=+85.40 vs Ours=+46.80 | Bufs: P1=287 vs Ours=247 (-13.9%) | BufArea: P1=350.0 vs Ours=303.4 (-13.3%) | CritDisp(um): P2=3.29 vs Ours=0.00 (-100.0%) | WL_delta(um): P2=+1.38 vs Ours=+0.00 | RC_adj=5
+RC_Congested_Regime  | Sizing dArea: P1=+89.20 vs Ours=+54.60 | Bufs: P1=404 vs Ours=236 (-41.6%) | BufArea: P1=477.8 vs Ours=281.6 (-41.1%) | CritDisp(um): P2=3.29 vs Ours=0.00 (-100.0%) | WL_delta(um): P2=+1.38 vs Ours=+0.00 | RC_adj=5

@@ -1,0 +1,83 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+===== STAGE: floorplan =====
+wns max 0.00
+tns max 0.00
+Design area 9415 um^2 41% utilization.
+Startpoint: b[0] (input port clocked by clk)
+Endpoint: zero$_DFF_P_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                            2.000    2.000 v input external delay
+     6    0.019    0.000    0.000    2.000 v b[0] (in)
+     8    0.030    0.142    0.108    2.108 ^ _1352_/Y (sky130_fd_sc_hd__inv_2)
+    10    0.035    0.417    0.362    2.469 ^ _1353_/X (sky130_fd_sc_hd__buf_1)
+    10    0.026    0.313    0.320    2.789 ^ _1354_/X (sky130_fd_sc_hd__clkbuf_1)
+    11    0.028    0.328    0.324    3.113 ^ _1355_/X (sky130_fd_sc_hd__buf_1)
+     3    0.007    0.092    0.243    3.356 ^ _2450_/COUT (sky130_fd_sc_hd__ha_1)
+     4    0.007    0.142    0.121    3.477 v _1347_/Y (sky130_fd_sc_hd__nand4_1)
+     4    0.007    0.093    0.370    3.847 v _1348_/X (sky130_fd_sc_hd__or3_1)
+     2    0.004    0.059    0.291    4.138 v _2356_/X (sky130_fd_sc_hd__or2_2)
+     1    0.005    0.335    0.291    4.429 ^ _2370_/Y (sky130_fd_sc_hd__o41ai_1)
+     1    0.003    0.119    0.160    4.590 ^ _2371_/Y (sky130_fd_sc_hd__xnor2_1)
+     1    0.002    0.048    0.236    4.825 v _2429_/SUM (sky130_fd_sc_hd__ha_1)
+     9    0.020    0.117    0.162    4.987 v _1446_/X (sky130_fd_sc_hd__clkbuf_1)
+     1    0.002    0.100    0.142    5.129 ^ _1575_/Y (sky130_fd_sc_hd__a21oi_1)
+     4    0.007    0.081    0.108    5.237 v _1578_/Y (sky130_fd_sc_hd__o21bai_1)
+     1    0.002    0.040    0.138    5.375 v _1579_/Y (sky130_fd_sc_hd__nor2b_1)
+     2    0.005    0.246    0.247    5.623 ^ _1584_/Y (sky130_fd_sc_hd__a211oi_1)
+     2    0.007    0.084    0.190    5.813 ^ _1585_/X (sky130_fd_sc_hd__o21a_1)
+     1    0.001    0.037    0.065    5.878 v _1744_/Y (sky130_fd_sc_hd__mux2i_1)
+     2    0.003    0.068    0.301    6.180 v _1745_/X (sky130_fd_sc_hd__or3_1)
+     1    0.001    0.071    0.497    6.677 v _2419_/X (sky130_fd_sc_hd__or4_1)
+     1    0.004    0.093    0.412    7.089 v _2420_/X (sky130_fd_sc_hd__or4_1)
+     1    0.002    0.163    0.122    7.212 ^ _2421_/Y (sky130_fd_sc_hd__nor4_2)
+                   0.163    0.000    7.212 ^ zero$_DFF_P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                     7.212   data arrival time
+
+                   0.000   10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                            0.000   10.000   clock reconvergence pessimism
+                                    10.000 ^ zero$_DFF_P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                           -0.088    9.912   library setup time
+                                     9.912   data required time
+---------------------------------------------------------------------------------
+                                     9.912   data required time
+                                    -7.212   data arrival time
+---------------------------------------------------------------------------------
+                                     2.701   slack (MET)
+
+
+Startpoint: y[0]$_DFF_P_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: y[0] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ y[0]$_DFF_P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.258    0.258 v y[0]$_DFF_P_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.000    0.258 v y[0] (out)
+            0.258   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000   clock reconvergence pessimism
+  -2.000   -2.000   output external delay
+           -2.000   data required time
+-----------------------------------------------------------
+           -2.000   data required time
+           -0.258   data arrival time
+-----------------------------------------------------------
+            2.258   slack (MET)
+
+

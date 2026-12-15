@@ -1,0 +1,2 @@
+ERROR: the klayout Python module is not installed, pip install klayout (etc/requirements-common_lock.txt)
+Elapsed time: 0:00.11[h:]min:sec. CPU time: user 0.08 sys 0.02 (95%). Peak memory: 15960KB.
