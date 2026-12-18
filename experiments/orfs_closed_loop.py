@@ -65,15 +65,22 @@ def collect_orfs_run_metrics(logs_dir: str, reports_dir: str, run_name: str = "o
         or 0.0
     )
     wl = float(
-        route_j.get("route__wirelength")
+        route_j.get("detailedroute__route__wirelength")
+        or route_j.get("route__wirelength")
+        or grt_j.get("globalroute__global_route__wirelength")
         or grt_j.get("globalroute__wirelength")
+        or dp_j.get("detailedplace__dpl__route__wirelength__estimated")
         or dp_j.get("detailedplace__route__wirelength__estimated")
         or 0.0
     )
     grt_ovf = int(grt_j.get("globalroute__route__overflow", 0) or 0)
 
-    drc_cnt = int(route_j.get("route__drc_errors", -1) or -1)
-    if drc_cnt < 0:
+    drc_val = route_j.get("detailedroute__route__drc_errors")
+    if drc_val is None:
+        drc_val = route_j.get("route__drc_errors")
+    if drc_val is not None:
+        drc_cnt = int(drc_val)
+    else:
         drc_file = reps / "5_route_drc.rpt"
         if drc_file.exists():
             txt = drc_file.read_text(encoding="utf-8", errors="ignore")
