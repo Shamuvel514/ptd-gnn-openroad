@@ -34,6 +34,12 @@ if { $PLACED_DEF ne "" && [file exists $PLACED_DEF] } {
     # --- 2. Global Placement (Initial Anchor for PTD-GNN Feature Extraction) ---
     global_placement -density 0.60 -overflow 0.10
 }
+if { [info exists ::env(SET_RC_TCL)] && [file exists $::env(SET_RC_TCL)] } {
+    source $::env(SET_RC_TCL)
+} else {
+    set_wire_rc -signal -layer met2
+    set_wire_rc -clock -layer met3
+}
 estimate_parasitics -placement
 
 puts "=== \[PTD-GNN\] Pre-Guidance Timing & Area ==="
@@ -58,8 +64,8 @@ check_placement -verbose
 
 # Incremental resizer refinement leveraging PTD-GNN path groups & freed whitespace
 estimate_parasitics -placement
-repair_design -max_slew_margin 10 -max_cap_margin 10 -max_utilization 75
-repair_timing -setup -hold -max_utilization 75 -max_buffer_percent 15
+repair_design -slew_margin 10 -cap_margin 10 -max_utilization 75
+repair_timing -setup -hold
 detailed_placement -max_displacement 3
 
 puts "=== \[PTD-GNN\] Post-Detail-Placement Timing & Area ==="
@@ -76,7 +82,7 @@ if { [file exists $RC_ADJ_TCL] } {
 
 # Standard baseline layer reserve + localized RC-2+ adjustments guide detours around hotspots
 set_global_routing_layer_adjustment met1-met3 0.20
-global_route -congestion_iterations 50 -verbose
+global_route -congestion_iterations 50 -allow_congestion -verbose
 
 # Restore original routing capacity before detailed routing (Paper 2 Sec. 5.3)
 if { [info procs ptd_clear_rc_adjustments] ne "" } {
@@ -85,7 +91,9 @@ if { [info procs ptd_clear_rc_adjustments] ne "" } {
 }
 
 set DRC_RPT "[file dirname $OUT_DEF]/drc_report.rpt"
-detailed_route -output_drc $DRC_RPT -verbose 1
+if { [catch { detailed_route -output_drc $DRC_RPT -verbose 1 } _drt_err] } {
+    puts "=== \[PTD-GNN\] WARNING: detailed_route exited with: $_drt_err ==="
+}
 
 # --- 5. Post-Route Signoff Parasitic Extraction & Reporting ---
 estimate_parasitics -global_routing

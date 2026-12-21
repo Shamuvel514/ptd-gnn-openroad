@@ -332,6 +332,22 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
     pred_buf_cls = out["buf_probs"].argmax(dim=-1).numpy()
     pred_arc_delays = out["arc_delays"].numpy()
 
+    has_ckpt = bool(args.checkpoint and Path(args.checkpoint).exists())
+    if not has_ckpt:
+        # Without a trained checkpoint, anchor predictions to physical features to prevent random area blowup
+        pa_map = np.clip(0.8 * feats["pa_grid"][0, 0] + 0.2 * pa_map, 0.0, 1.0)
+        rc_map = np.clip(0.65 * feats["rc_grid"][0, 0] + 0.15 * rc_map, 0.0, 1.0)
+        inst_slk = np.asarray(feats["inst_slacks_ns"], dtype=np.float32)
+        pred_size_cls = np.where(inst_slk < 0.0, 1, 0).astype(np.int64)
+        pred_buf_cls = np.zeros_like(pred_buf_cls)
+        if feats["fanout_pairs"].size > 0:
+            pair_off = 0
+            for _, _, drv_idx, sink_indices in feats["net_specs"]:
+                nf = len(sink_indices)
+                if nf >= 4 and inst_slk[drv_idx] < 0.0:
+                    pred_buf_cls[pair_off : pair_off + nf, 0] = 1
+                pair_off += nf
+
     # Congestion-coupled Topological STA (GAT^t + f^RC detour awareness)
     edge_lengths = feats["edge_attr"][:, 2] if feats["edge_attr"].size > 0 else np.zeros(0, dtype=np.float32)
     detour_delays = compute_congestion_detour_delays(

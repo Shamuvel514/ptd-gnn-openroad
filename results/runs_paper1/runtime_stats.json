@@ -1,9 +1,9 @@
 {
   "mode": "paper1",
-  "gnn_infer_s": 0.1993,
+  "gnn_infer_s": 0.4516,
   "bo_s": 0.0,
-  "sizing_count": 1286,
-  "buffer_trees": 525,
+  "sizing_count": 103,
+  "buffer_trees": 0,
   "flips": 0,
   "pa_regions": 0,
   "rc_regions": 0,
