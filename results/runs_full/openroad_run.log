@@ -1,0 +1,18 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /home/sam/EDA/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /home/sam/EDA/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+[INFO ODB-0127] Reading DEF file: /home/sam/EDA/OpenROAD-flow-scripts/flow/results/sky130hd/alu32/base/3_3_place_gp.def
+[INFO ODB-0128] Design: alu32
+[INFO ODB-0130]     Created 103 pins.
+[INFO ODB-0131]     Created 1618 components and 10659 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 5278 connections.
+[INFO ODB-0133]     Created 1470 nets and 4813 connections.
+[INFO ODB-0134] Finished DEF file: /home/sam/EDA/OpenROAD-flow-scripts/flow/results/sky130hd/alu32/base/3_3_place_gp.def
+=== [PTD-GNN] Pre-Guidance Timing & Area ===
+wns max 0.00
+tns max 0.00
+Design area 10038 um^2 44% utilization.
+=== [PTD-GNN] Sourcing Guidance Tcl: results/runs_full/ptd_gnn_guidance.tcl ===

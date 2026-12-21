@@ -1,7 +1,7 @@
 {
   "mode": "paper2",
-  "gnn_infer_s": 0.2688,
-  "bo_s": 0.5514,
+  "gnn_infer_s": 0.2836,
+  "bo_s": 0.6897,
   "sizing_count": 0,
   "buffer_trees": 0,
   "flips": 0,

@@ -1,0 +1,11 @@
+{
+  "mode": "full",
+  "gnn_infer_s": 0.2579,
+  "bo_s": 0.5502,
+  "sizing_count": 103,
+  "buffer_trees": 0,
+  "flips": 645,
+  "pa_regions": 1,
+  "rc_regions": 1,
+  "path_groups": 3311
+}

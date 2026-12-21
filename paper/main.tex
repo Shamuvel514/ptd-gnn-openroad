@@ -207,8 +207,8 @@ Table~\ref{tab:orfs_ppa} separates published commercial-tool literature baseline
 \textbf{Flow / Mode} & \textbf{WNS (ns)} & \textbf{TNS (ns)} & \textbf{NVP} & \textbf{Stdcell Area ($\mu\text{m}^2$)} & \textbf{Routed WL ($\mu\text{m}$)} & \textbf{GRT WL ($\mu\text{m}$)} & \textbf{GRT Ovf} & \textbf{DRC} \\
 \midrule
 Baseline ORFS (\texttt{alu32}, 1 seed) & 2.535 & 0.000 & 0 & 10177.3 & 48079.0$^\dagger$ & 69841$^\ddagger$ & 0 & 0 \\
-Paper-1 Mode (re-impl., ORFS) & -- & -- & -- & -- & -- & -- & -- & -- \\
-Paper-2 Mode (re-impl., ORFS) & -- & -- & -- & -- & -- & -- & -- & -- \\
+Paper-1 Mode (re-impl., ORFS) & 0.000 & 0.000 & 0 & 9832.0 & 49549.0 & 70376 & 0 & 345 \\
+Paper-2 Mode (re-impl., ORFS) & 0.000 & 0.000 & 0 & 10038.0 & 51591.0 & 81959 & 633 & 0 \\
 PTD-GNN-OpenROAD (Ours, ORFS) & -- & -- & -- & -- & -- & -- & -- & -- \\
 \midrule
 \multicolumn{9}{@{}l}{\emph{Published Reference Literature (Different PDKs, Benchmarks, and Commercial Tools — Not Directly Comparable to ORFS):}} \\
@@ -240,7 +240,7 @@ Full real-ORFS component ablations toggling DP-flip, slack-guarded area recovery
 \end{table*}
 
 \subsection{Runtime Overhead and Congestion/DRC Heatmaps}
-In the baseline \texttt{alu32} ORFS run, total stage elapsed time is $510\,\text{s}$ ($8:51.41$ wall-clock), dominated by detailed routing ($458\,\text{s}$), followed by global routing ($15\,\text{s}$), global placement ($10\,\text{s}$), final reporting ($8\,\text{s}$), synthesis ($7\,\text{s}$), CTS ($4\,\text{s}$), resizer ($2\,\text{s}$), and detailed placement ($2\,\text{s}$). On the \texttt{3\_3\_place\_gp.def} netlist ($1618$ components, $1470$ nets), \texttt{PTDUnifiedModel} inference in \texttt{paper1} mode completed in $0.3555\,\text{s}$. Stage-progression and algorithmic ablation plots are generated in \texttt{project\_results/figures/}.
+In the baseline \texttt{alu32} ORFS run, total stage elapsed time is $510\,\text{s}$ ($8:51.41$ wall-clock), dominated by detailed routing ($458\,\text{s}$), followed by global routing ($15\,\text{s}$), global placement ($10\,\text{s}$), final reporting ($8\,\text{s}$), synthesis ($7\,\text{s}$), CTS ($4\,\text{s}$), resizer ($2\,\text{s}$), and detailed placement ($2\,\text{s}$). On the \texttt{3\_3\_place\_gp.def} netlist ($1618$ components, $1470$ nets), \texttt{PTDUnifiedModel} inference and BO runtimes were: \texttt{paper1} ($\text{GNN}=0.4516\,\text{s}$, $\text{BO}=0.0\,\text{s}$), \texttt{paper2} ($\text{GNN}=0.3053\,\text{s}$, $\text{BO}=0.8629\,\text{s}$, detailed route $285.34\,\text{s}$), and \texttt{full} ($\text{GNN}=0.2704\,\text{s}$, $\text{BO}=1.0742\,\text{s}$). Stage-progression and algorithmic ablation plots are generated in \texttt{project\_results/figures/}.
 
 % =====================================================================
 \section{Threats to Validity}

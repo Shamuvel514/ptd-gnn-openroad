@@ -8,11 +8,11 @@ proc ptd_apply_rc_adjustments {} {
     set _dy0 [expr {[$_die yMin] / $_dbu}]
     set _dx1 [expr {[$_die xMax] / $_dbu}]
     set _dy1 [expr {[$_die yMax] / $_dbu}]
-    set _x0 [expr {max($_dx0, 1.380)}]; set _y0 [expr {max($_dy0, 2.720)}]; set _x1 [expr {min($_dx1, 156.420)}]; set _y1 [expr {min($_dy1, 149.600)}]; if { $_x1 > $_x0 && $_y1 > $_y0 } { catch { set_global_routing_region_adjustment [list $_x0 $_y0 $_x1 $_y1] -layer met1 -adjustment 0.585 } }
-    set _x0 [expr {max($_dx0, 1.380)}]; set _y0 [expr {max($_dy0, 2.720)}]; set _x1 [expr {min($_dx1, 156.420)}]; set _y1 [expr {min($_dy1, 149.600)}]; if { $_x1 > $_x0 && $_y1 > $_y0 } { catch { set_global_routing_region_adjustment [list $_x0 $_y0 $_x1 $_y1] -layer met2 -adjustment 0.585 } }
-    set _x0 [expr {max($_dx0, 1.380)}]; set _y0 [expr {max($_dy0, 2.720)}]; set _x1 [expr {min($_dx1, 156.420)}]; set _y1 [expr {min($_dy1, 149.600)}]; if { $_x1 > $_x0 && $_y1 > $_y0 } { catch { set_global_routing_region_adjustment [list $_x0 $_y0 $_x1 $_y1] -layer met3 -adjustment 0.585 } }
-    set _x0 [expr {max($_dx0, 1.380)}]; set _y0 [expr {max($_dy0, 2.720)}]; set _x1 [expr {min($_dx1, 156.420)}]; set _y1 [expr {min($_dy1, 149.600)}]; if { $_x1 > $_x0 && $_y1 > $_y0 } { catch { set_global_routing_region_adjustment [list $_x0 $_y0 $_x1 $_y1] -layer met4 -adjustment 0.341 } }
-    set _x0 [expr {max($_dx0, 1.380)}]; set _y0 [expr {max($_dy0, 2.720)}]; set _x1 [expr {min($_dx1, 156.420)}]; set _y1 [expr {min($_dy1, 149.600)}]; if { $_x1 > $_x0 && $_y1 > $_y0 } { catch { set_global_routing_region_adjustment [list $_x0 $_y0 $_x1 $_y1] -layer met5 -adjustment 0.341 } }
+    set _x0 [expr {max($_dx0, 1.380)}]; set _y0 [expr {max($_dy0, 2.720)}]; set _x1 [expr {min($_dx1, 156.420)}]; set _y1 [expr {min($_dy1, 149.600)}]; if { $_x1 > $_x0 && $_y1 > $_y0 } { catch { set_global_routing_region_adjustment [list $_x0 $_y0 $_x1 $_y1] -layer met1 -adjustment 0.583 } }
+    set _x0 [expr {max($_dx0, 1.380)}]; set _y0 [expr {max($_dy0, 2.720)}]; set _x1 [expr {min($_dx1, 156.420)}]; set _y1 [expr {min($_dy1, 149.600)}]; if { $_x1 > $_x0 && $_y1 > $_y0 } { catch { set_global_routing_region_adjustment [list $_x0 $_y0 $_x1 $_y1] -layer met2 -adjustment 0.583 } }
+    set _x0 [expr {max($_dx0, 1.380)}]; set _y0 [expr {max($_dy0, 2.720)}]; set _x1 [expr {min($_dx1, 156.420)}]; set _y1 [expr {min($_dy1, 149.600)}]; if { $_x1 > $_x0 && $_y1 > $_y0 } { catch { set_global_routing_region_adjustment [list $_x0 $_y0 $_x1 $_y1] -layer met3 -adjustment 0.583 } }
+    set _x0 [expr {max($_dx0, 1.380)}]; set _y0 [expr {max($_dy0, 2.720)}]; set _x1 [expr {min($_dx1, 156.420)}]; set _y1 [expr {min($_dy1, 149.600)}]; if { $_x1 > $_x0 && $_y1 > $_y0 } { catch { set_global_routing_region_adjustment [list $_x0 $_y0 $_x1 $_y1] -layer met4 -adjustment 0.340 } }
+    set _x0 [expr {max($_dx0, 1.380)}]; set _y0 [expr {max($_dy0, 2.720)}]; set _x1 [expr {min($_dx1, 156.420)}]; set _y1 [expr {min($_dy1, 149.600)}]; if { $_x1 > $_x0 && $_y1 > $_y0 } { catch { set_global_routing_region_adjustment [list $_x0 $_y0 $_x1 $_y1] -layer met5 -adjustment 0.340 } }
 }
 
 proc ptd_clear_rc_adjustments {} {
