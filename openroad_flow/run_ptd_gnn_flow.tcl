@@ -10,6 +10,7 @@ set CELL_LEF        [expr {[info exists ::env(CELL_LEF)] ? $::env(CELL_LEF) : "s
 set LIB_FILE        [expr {[info exists ::env(LIB_FILE)] ? $::env(LIB_FILE) : "sky130_fd_sc_hd__tt_025C_1v80.lib"}]
 set NETLIST_V       [expr {[info exists ::env(NETLIST_V)] ? $::env(NETLIST_V) : "synth.v"}]
 set SDC_FILE        [expr {[info exists ::env(SDC_FILE)] ? $::env(SDC_FILE) : "design.sdc"}]
+set PLACED_DEF      [expr {[info exists ::env(PLACED_DEF)] ? $::env(PLACED_DEF) : ""}]
 set GUIDANCE_TCL    [expr {[info exists ::env(GUIDANCE_TCL)] ? $::env(GUIDANCE_TCL) : "results/ptd_gnn_guidance.tcl"}]
 set RC_ADJ_TCL      [expr {[info exists ::env(RC_ADJ_TCL)] ? $::env(RC_ADJ_TCL) : "results/ptd_gnn_guidance_routing_adj.tcl"}]
 set OUT_DEF         [expr {[info exists ::env(OUT_DEF)] ? $::env(OUT_DEF) : "results/routed.def"}]
@@ -18,15 +19,21 @@ set OUT_DEF         [expr {[info exists ::env(OUT_DEF)] ? $::env(OUT_DEF) : "res
 read_lef $TECH_LEF
 read_lef $CELL_LEF
 read_liberty $LIB_FILE
-read_verilog $NETLIST_V
-link_design $DESIGN_NAME
-read_sdc $SDC_FILE
 
-initialize_floorplan -utilization 55 -aspect_ratio 1.0 -core_space 4.0 -site unithd
-make_tracks
-
-# --- 2. Global Placement (Initial Anchor for PTD-GNN Feature Extraction) ---
-global_placement -density 0.60 -overflow 0.10
+if { $PLACED_DEF ne "" && [file exists $PLACED_DEF] } {
+    read_def $PLACED_DEF
+    read_sdc $SDC_FILE
+    make_tracks
+} else {
+    read_verilog $NETLIST_V
+    link_design $DESIGN_NAME
+    read_sdc $SDC_FILE
+    initialize_floorplan -utilization 55 -aspect_ratio 1.0 -core_space 4.0 -site unithd
+    make_tracks
+    place_pins -hor_layers met3 -ver_layers met2
+    # --- 2. Global Placement (Initial Anchor for PTD-GNN Feature Extraction) ---
+    global_placement -density 0.60 -overflow 0.10
+}
 estimate_parasitics -placement
 
 puts "=== \[PTD-GNN\] Pre-Guidance Timing & Area ==="
@@ -77,7 +84,8 @@ if { [info procs ptd_clear_rc_adjustments] ne "" } {
     ptd_clear_rc_adjustments
 }
 
-detailed_route -output_drc results/drc_report.rpt -verbose 1
+set DRC_RPT "[file dirname $OUT_DEF]/drc_report.rpt"
+detailed_route -output_drc $DRC_RPT -verbose 1
 
 # --- 5. Post-Route Signoff Parasitic Extraction & Reporting ---
 estimate_parasitics -global_routing

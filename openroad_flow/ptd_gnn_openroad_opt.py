@@ -9,7 +9,9 @@ Run directly inside OpenROAD after global placement:
 
 import argparse
 from collections import defaultdict
+import json
 from pathlib import Path
+import time
 from typing import Dict, List, Tuple
 import numpy as np
 
@@ -22,6 +24,13 @@ from ptd_gnn.drc_resolver import (
     generate_rc_region_adjustments,
 )
 from ptd_gnn.openroad_emitter import emit_openroad_guidance_tcl
+from ptd_gnn.placement_opt import CellPinProfile, LagrangianNetWeighter, optimize_pa_row_orientations_dp
+from ptd_gnn.routing_opt import (
+    compute_directional_rc_adjustments,
+    parse_orfs_congestion_report,
+    recommend_critical_net_ndrs,
+)
+from ptd_gnn.sta_engine import compute_congestion_detour_delays, run_numpy_sta
 from ptd_gnn.timing_area_opt import bin_violated_paths_for_opensta, select_sizing_with_area_recovery
 
 
@@ -260,9 +269,28 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
     import torch
     from ptd_gnn.models import PTDUnifiedModel
 
-    or_cfg = OpenROADConfig()
+    or_cfg = OpenROADConfig(clock_period_ns=args.clock_period)
     m_cfg = ModelConfig()
     opt_cfg = OptimizationConfig()
+    mode = args.mode
+
+    # Configure ablation / baseline modes cleanly
+    enable_sizing = mode != "paper2"
+    enable_buffering = mode != "paper2"
+    enable_path_groups = mode != "paper2"
+    enable_pa = mode != "paper1"
+    enable_rc = mode != "paper1"
+    enable_flip = mode not in ("paper1", "paper2", "no_flip")
+    if mode in ("paper1", "no_area_rec"):
+        opt_cfg.pos_slack_downsize_ratio = 99.0  # disables slack-guarded area recovery
+    if mode in ("paper1", "no_steiner"):
+        opt_cfg.buf_merge_dist_threshold = 0.0   # disables common-trunk merging
+        opt_cfg.buf_congestion_veto = 1.1        # disables RC veto
+    if mode in ("paper2", "no_joint_bo"):
+        opt_cfg.lambda_rc = 0.0
+        opt_cfg.lambda_timing = 0.0
+        opt_cfg.lambda_wl = 0.0
+    use_uniform_rc = mode in ("paper2", "uniform_rc")
 
     tech = openroad.Tech()
     for lef in args.lef:
@@ -275,7 +303,7 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
     design.evalTclString("estimate_parasitics -placement")
 
     block = design.getBlock()
-    db = block.getDb()
+    db = block.getDb() if hasattr(block, "getDb") else tech.getDB()
     feats = extract_features_from_opendb(design, block, or_cfg)
     family_map, master_to_family = _build_master_ladders(db, feats["dbu"])
 
@@ -284,6 +312,7 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
         model.load_state_dict(torch.load(args.checkpoint, map_location="cpu"))
     model.eval()
 
+    t_gnn0 = time.perf_counter()
     with torch.no_grad():
         fanout_t = torch.from_numpy(feats["fanout_pairs"]) if feats["fanout_pairs"].size > 0 else None
         out = model(
@@ -295,6 +324,7 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
             torch.from_numpy(feats["node_gcell"]),
             fanout_pairs=fanout_t,
         )
+    gnn_infer_s = time.perf_counter() - t_gnn0
 
     pa_map = out["pa_probs"][0].numpy()
     rc_map = out["rc_probs"][0].numpy()
@@ -302,24 +332,46 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
     pred_buf_cls = out["buf_probs"].argmax(dim=-1).numpy()
     pred_arc_delays = out["arc_delays"].numpy()
 
+    # Congestion-coupled Topological STA (GAT^t + f^RC detour awareness)
+    edge_lengths = feats["edge_attr"][:, 2] if feats["edge_attr"].size > 0 else np.zeros(0, dtype=np.float32)
+    detour_delays = compute_congestion_detour_delays(
+        pred_arc_delays, feats["edge_index"], edge_lengths, rc_map, feats["node_gcell"]
+    )
+    sta_res = run_numpy_sta(
+        num_nodes=len(feats["inst_names"]),
+        edge_index=feats["edge_index"],
+        arc_delays_ns=detour_delays,
+        clock_period_ns=or_cfg.clock_period_ns,
+    )
+    # Blend OpenSTA reported slacks with topological RC-detour slacks
+    blended_slacks = [
+        0.5 * float(feats["inst_slacks_ns"][i]) + 0.5 * float(sta_res.node_slack_ns[i])
+        for i in range(len(feats["inst_names"]))
+    ]
+
     pa_hotspot_flags = [
-        float(pa_map.reshape(-1)[g_idx]) >= opt_cfg.hotspot_threshold for g_idx in feats["node_gcell"]
+        (float(pa_map.reshape(-1)[g_idx]) >= opt_cfg.hotspot_threshold) if mode not in ("paper1", "no_area_rec") else False
+        for g_idx in feats["node_gcell"]
     ]
     inst_families = [master_to_family.get(m, m) for m in feats["cur_masters"]]
-    sizing_decisions = select_sizing_with_area_recovery(
-        inst_names=feats["inst_names"],
-        current_masters=feats["cur_masters"],
-        pred_drive_classes=pred_size_cls,
-        available_masters_by_family=family_map,
-        inst_families=inst_families,
-        pred_slacks_ns=feats["inst_slacks_ns"],
-        clock_period_ns=or_cfg.clock_period_ns,
-        pos_slack_downsize_ratio=opt_cfg.pos_slack_downsize_ratio,
-        pa_hotspot_flags=pa_hotspot_flags,
+    sizing_decisions = (
+        select_sizing_with_area_recovery(
+            inst_names=feats["inst_names"],
+            current_masters=feats["cur_masters"],
+            pred_drive_classes=pred_size_cls,
+            available_masters_by_family=family_map,
+            inst_families=inst_families,
+            pred_slacks_ns=blended_slacks,
+            clock_period_ns=or_cfg.clock_period_ns,
+            pos_slack_downsize_ratio=opt_cfg.pos_slack_downsize_ratio,
+            pa_hotspot_flags=pa_hotspot_flags,
+        )
+        if enable_sizing
+        else []
     )
 
     buffer_plans: List[BufferTreePlan] = []
-    if feats["fanout_pairs"].size > 0:
+    if enable_buffering and feats["fanout_pairs"].size > 0:
         pair_offset = 0
         for net_name, drv_name, drv_idx, sink_indices in feats["net_specs"]:
             n_f = len(sink_indices)
@@ -335,8 +387,8 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
                     sink_slacks_norm=np.array(
                         [feats["inst_slacks_ns"][s] / or_cfg.clock_period_ns for s in sink_indices]
                     ),
-                    rc_map=rc_map,
-                    pa_map=pa_map,
+                    rc_map=None if mode in ("paper1", "no_steiner") else rc_map,
+                    pa_map=None if mode in ("paper1", "no_steiner") else pa_map,
                     gcell_size_um=or_cfg.gcell_size_um,
                     merge_dist_um=opt_cfg.buf_merge_dist_threshold,
                     congestion_veto=opt_cfg.buf_congestion_veto,
@@ -344,16 +396,26 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
                 )
                 buffer_plans.append(plan)
 
-    pa_regions = extract_mitigating_regions(
-        pa_map, "PA", or_cfg.gcell_size_um, opt_cfg.hotspot_threshold, opt_cfg.n_expand_pa, feats["core_origin"]
+    pa_regions = (
+        extract_mitigating_regions(
+            pa_map, "PA", or_cfg.gcell_size_um, opt_cfg.hotspot_threshold, opt_cfg.n_expand_pa, feats["core_origin"]
+        )
+        if enable_pa
+        else []
     )
-    rc_regions = extract_mitigating_regions(
-        rc_map, "RC", or_cfg.gcell_size_um, opt_cfg.hotspot_threshold, opt_cfg.n_expand_rc, feats["core_origin"]
+    rc_regions = (
+        extract_mitigating_regions(
+            rc_map, "RC", or_cfg.gcell_size_um, opt_cfg.hotspot_threshold, opt_cfg.n_expand_rc, feats["core_origin"]
+        )
+        if enable_rc
+        else []
     )
 
+    t_bo0 = time.perf_counter()
     bo_opt = JointBayesianWhitespaceOptimizer(opt_cfg)
     pa_cell_locations_dbu: Dict[str, Tuple[int, int]] = {}
     pa_padding_sites: Dict[str, Tuple[int, int]] = {}
+    pa_flip_orients: Dict[str, str] = {}
     dbu = feats["dbu"]
 
     def pa_surrogate_eval(rows: List[RowPlacementData], w_choices: List[List[int]]) -> Tuple[float, float]:
@@ -375,6 +437,25 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
         reg_rows = _build_rows_for_pa_region(reg, feats, or_cfg)
         if not reg_rows:
             continue
+        # Step 3a: Zero-displacement DP cell orientation flipping before horizontal shifts
+        if enable_flip:
+            for r in reg_rows:
+                profiles = [
+                    CellPinProfile(
+                        inst_name=cname,
+                        width_um=w_s * r.site_width_um,
+                        left_pin_density=0.7 if idx % 2 == 0 else 0.4,
+                        right_pin_density=0.4 if idx % 2 == 0 else 0.7,
+                        internal_wl_bias=0.0,
+                        current_orient="R0",
+                        is_fixed=r.fixed_mask[idx],
+                    )
+                    for idx, (cname, w_s) in enumerate(zip(r.cell_names, r.cell_widths_sites))
+                ]
+                for flip_dec in optimize_pa_row_orientations_dp(profiles, r.w_init[1:-1]):
+                    pa_flip_orients[flip_dec.inst_name] = flip_dec.new_orient
+
+        # Step 3b: PA-2+ Joint BO whitespace perturbation
         opt_sites = bo_opt.optimize_region(reg_rows, pa_surrogate_eval)
         for r in reg_rows:
             y_dbu = int(round(r.y_um * dbu))
@@ -385,16 +466,39 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
                     pa_cell_locations_dbu[cname] = (x_dbu, y_dbu)
                     pa_padding_sites[cname] = (1, 1)
 
+    bo_s = time.perf_counter() - t_bo0
+
     path_tuples = []
-    if feats["edge_index"].size > 0:
+    if enable_path_groups and feats["edge_index"].size > 0:
         for e_i in range(feats["edge_index"].shape[1]):
             u = int(feats["edge_index"][0, e_i])
             v = int(feats["edge_index"][1, e_i])
-            slk_est = feats["inst_slacks_ns"][v] - 0.15 * float(pred_arc_delays[e_i])
+            slk_est = blended_slacks[v]
             if slk_est < 0.0:
                 path_tuples.append((feats["inst_names"][u], feats["inst_names"][v], slk_est))
     path_groups = bin_violated_paths_for_opensta(path_tuples, or_cfg.clock_period_ns, m_cfg.num_path_groups)
-    rc_boxes = generate_rc_region_adjustments(rc_regions, opt_cfg)
+
+    # Directional layer-selective RC-2++ adjustments (or uniform RC-2 for paper2/uniform_rc)
+    h_rudy = feats["rc_grid"][0, 0]
+    v_rudy = feats["rc_grid"][0, 1]
+    layer_stats = parse_orfs_congestion_report(args.congestion_rpt) if args.congestion_rpt else {}
+    if not enable_rc:
+        rc_boxes = []
+    elif use_uniform_rc:
+        rc_boxes = generate_rc_region_adjustments(rc_regions, opt_cfg)
+    else:
+        rc_boxes = compute_directional_rc_adjustments(
+            rc_regions, h_rudy, v_rudy, or_cfg.gcell_size_um, feats["core_origin"], layer_stats=layer_stats
+        )
+    net_names = [ns[0] for ns in feats["net_specs"]]
+    net_slacks = [blended_slacks[ns[2]] for ns in feats["net_specs"]]
+    net_rc = [float(rc_map.reshape(-1)[feats["node_gcell"][ns[2]]]) for ns in feats["net_specs"]]
+    ndr_rec = (
+        recommend_critical_net_ndrs(net_names, net_slacks, net_rc, or_cfg.clock_period_ns)
+        if mode == "full"
+        else None
+    )
+    LagrangianNetWeighter().update(net_names, net_slacks, net_rc, or_cfg.clock_period_ns)
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -407,13 +511,31 @@ def run_openroad_optimization(args: argparse.Namespace) -> None:
         pa_padding_sites=pa_padding_sites,
         rc_adjustments=rc_boxes,
         or_cfg=or_cfg,
+        pa_flip_orients=pa_flip_orients,
+        ndr_rec=ndr_rec,
     )
-    print(f"[PTD-GNN-OpenROAD] Emitted guidance Tcl: {pre_dpl_tcl}")
-    print(f"[PTD-GNN-OpenROAD] Emitted RC adj Tcl:   {rc_adj_tcl}")
-    print(
-        f"[PTD-GNN-OpenROAD] Sizing={len(sizing_decisions)}, BufTrees={len(buffer_plans)}, "
-        f"PA_regions={len(pa_regions)}, RC_regions={len(rc_regions)}, PathGroups={len(path_groups)}"
+    (out_dir / "runtime_stats.json").write_text(
+        json.dumps(
+            {
+                "mode": mode,
+                "gnn_infer_s": round(gnn_infer_s, 4),
+                "bo_s": round(bo_s, 4),
+                "sizing_count": len(sizing_decisions),
+                "buffer_trees": len(buffer_plans),
+                "flips": len(pa_flip_orients),
+                "pa_regions": len(pa_regions),
+                "rc_regions": len(rc_regions),
+                "path_groups": len(path_groups),
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
     )
+    print(f"[PTD-GNN-OpenROAD:{mode}] STA Estimate: WNS={sta_res.wns_ns:.3f} ns, TNS={sta_res.tns_ns:.3f} ns, NVP={sta_res.nvp}")
+    print(f"[PTD-GNN-OpenROAD:{mode}] Runtime: GNN={gnn_infer_s:.4f}s, BO={bo_s:.4f}s")
+    print(f"[PTD-GNN-OpenROAD:{mode}] Emitted guidance Tcl: {pre_dpl_tcl}")
+    print(f"[PTD-GNN-OpenROAD:{mode}] Emitted RC adj Tcl:   {rc_adj_tcl}")
 
 
 if __name__ == "__main__":
@@ -423,5 +545,12 @@ if __name__ == "__main__":
     parser.add_argument("--lib", action="append", required=True)
     parser.add_argument("--sdc", required=True)
     parser.add_argument("--checkpoint", default="")
+    parser.add_argument("--congestion-rpt", default="")
+    parser.add_argument("--clock-period", type=float, default=2.0)
+    parser.add_argument(
+        "--mode",
+        default="full",
+        choices=["full", "paper1", "paper2", "no_flip", "no_area_rec", "no_steiner", "no_joint_bo", "uniform_rc"],
+    )
     parser.add_argument("--out-dir", default="results")
     run_openroad_optimization(parser.parse_args())

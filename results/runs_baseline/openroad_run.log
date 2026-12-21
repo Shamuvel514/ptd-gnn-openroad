@@ -1,0 +1,36 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[ERROR ORD-0001] /path/to/sky130hd.tlef does not exist.
+ORD-0001
+    while executing
+"utl::error "ORD" 1 "$filename does not exist.""
+    (procedure "read_lef" line 7)
+    invoked from within
+"read_lef $TECH_LEF"
+    (file "openroad_flow/run_ptd_gnn_flow.tcl" line 18)
+Command exited with non-zero status 1
+	Command being timed: "openroad -exit openroad_flow/run_ptd_gnn_flow.tcl"
+	User time (seconds): 0.18
+	System time (seconds): 0.11
+	Percent of CPU this job got: 92%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 81876
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 8
+	Minor (reclaiming a frame) page faults: 10863
+	Voluntary context switches: 27
+	Involuntary context switches: 0
+	Swaps: 0
+	File system inputs: 19504
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

@@ -15,6 +15,7 @@ from typing import Dict, List, Optional, Tuple
 from .buffer_matrix import BufferTreePlan
 from .config import OpenROADConfig
 from .drc_resolver import RCAdjustmentBox
+from .routing_opt import NDRRecommendation
 from .timing_area_opt import CellSizingDecision, PathGroupSpec
 
 
@@ -27,6 +28,8 @@ def emit_openroad_guidance_tcl(
     pa_padding_sites: Dict[str, Tuple[int, int]],
     rc_adjustments: List[RCAdjustmentBox],
     or_cfg: OpenROADConfig,
+    pa_flip_orients: Optional[Dict[str, str]] = None,
+    ndr_rec: Optional[NDRRecommendation] = None,
 ) -> Tuple[str, str]:
     """Emit pre-detailed-placement and routing-stage OpenROAD Tcl guidance scripts.
 
@@ -109,7 +112,18 @@ def emit_openroad_guidance_tcl(
 
     lines.extend([
         "",
-        "# --- 3. PA-2+ Bayesian-Optimized Whitespace Perturbation & Padding ---",
+        "# --- 3a. Zero-Displacement PA Cell Orientation Flips (R0 <-> MY) ---",
+    ])
+    if pa_flip_orients:
+        for inst_name, new_orient in pa_flip_orients.items():
+            lines.append(f"set finst [$block findInst {inst_name}]")
+            lines.append("if { $finst ne \"NULL\" } {")
+            lines.append(f"    catch {{ $finst setOrient {new_orient} }}")
+            lines.append("}")
+
+    lines.extend([
+        "",
+        "# --- 3b. PA-2+ Bayesian-Optimized Whitespace Perturbation & Padding ---",
     ])
     for inst_name, (x_dbu, y_dbu) in pa_cell_locations_dbu.items():
         lines.append(f"set pinst [$block findInst {inst_name}]")
@@ -160,6 +174,17 @@ def emit_openroad_guidance_tcl(
             f"-layer {box.layer} -adjustment 0.0"
         )
     rc_lines.append("}")
+    if ndr_rec and ndr_rec.net_names:
+        rc_lines.extend(["", "proc ptd_apply_ndr {} {"])
+        rc_lines.append(
+            f"    catch {{ create_ndr -name {ndr_rec.ndr_name} "
+            f"-spacing {{* {ndr_rec.spacing_multiplier:.1f}}} }}"
+        )
+        for net_n in ndr_rec.net_names:
+            rc_lines.append(f"    catch {{ assign_ndr -ndr {ndr_rec.ndr_name} -net {net_n} }}")
+        rc_lines.append("}")
+    else:
+        rc_lines.extend(["", "proc ptd_apply_ndr {} {}"])
 
     reset_path.write_text("\n".join(rc_lines) + "\n", encoding="utf-8")
     return str(out_path), str(reset_path)

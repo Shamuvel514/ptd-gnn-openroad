@@ -8,10 +8,16 @@ Implements Paper 2 (Kim et al., ISPD '24) Sec. 5.1-5.3 and improves PA-2/RC-2 wi
 
 from collections import deque
 from dataclasses import dataclass
+import math
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 import numpy as np
-from scipy.linalg import cho_factor, cho_solve
-from scipy.stats import norm
+
+try:
+    from scipy.linalg import cho_factor, cho_solve
+    from scipy.stats import norm
+    _HAS_SCIPY = True
+except ImportError:
+    _HAS_SCIPY = False
 
 from .config import OptimizationConfig
 
@@ -273,21 +279,36 @@ class GaussianProcessBO:
         k_mat = _matern52_kernel(x_train, x_train, length_scale=length_scale)
         k_mat[np.diag_indices_from(k_mat)] += self.noise
 
-        l_factor, lower = cho_factor(k_mat, lower=True, check_finite=False)
-        alpha = cho_solve((l_factor, lower), y_norm, check_finite=False)
+        if _HAS_SCIPY:
+            l_factor, lower = cho_factor(k_mat, lower=True, check_finite=False)
+            alpha = cho_solve((l_factor, lower), y_norm, check_finite=False)
+            k_star = _matern52_kernel(x_train, candidates, length_scale=length_scale)
+            mu = k_star.T @ alpha
+            v = cho_solve((l_factor, lower), k_star, check_finite=False)
+            k_ss_diag = np.ones(len(candidates), dtype=np.float64)
+            var = np.maximum(k_ss_diag - np.sum(k_star * v, axis=0), 1e-9)
+            sigma = np.sqrt(var)
 
-        k_star = _matern52_kernel(x_train, candidates, length_scale=length_scale)
-        mu = k_star.T @ alpha
+            best_y = float(np.min(y_norm))
+            imp = best_y - mu - self.xi
+            z = imp / sigma
+            ei = imp * norm.cdf(z) + sigma * norm.pdf(z)
+        else:
+            l_mat = np.linalg.cholesky(k_mat)
+            alpha = np.linalg.solve(l_mat.T, np.linalg.solve(l_mat, y_norm))
+            k_star = _matern52_kernel(x_train, candidates, length_scale=length_scale)
+            mu = k_star.T @ alpha
+            v_half = np.linalg.solve(l_mat, k_star)
+            k_ss_diag = np.ones(len(candidates), dtype=np.float64)
+            var = np.maximum(k_ss_diag - np.sum(v_half * v_half, axis=0), 1e-9)
+            sigma = np.sqrt(var)
 
-        v = cho_solve((l_factor, lower), k_star, check_finite=False)
-        k_ss_diag = np.ones(len(candidates), dtype=np.float64)
-        var = np.maximum(k_ss_diag - np.sum(k_star * v, axis=0), 1e-9)
-        sigma = np.sqrt(var)
-
-        best_y = float(np.min(y_norm))
-        imp = best_y - mu - self.xi
-        z = imp / sigma
-        ei = imp * norm.cdf(z) + sigma * norm.pdf(z)
+            best_y = float(np.min(y_norm))
+            imp = best_y - mu - self.xi
+            z = imp / sigma
+            cdf = 0.5 * (1.0 + np.vectorize(math.erf)(z / math.sqrt(2.0)))
+            pdf = np.exp(-0.5 * (z ** 2)) / math.sqrt(2.0 * math.pi)
+            ei = imp * cdf + sigma * pdf
         ei[sigma <= 1e-8] = 0.0
 
         # Avoid re-evaluating exact duplicate points if unexplored points remain

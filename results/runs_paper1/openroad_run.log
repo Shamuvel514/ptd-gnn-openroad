@@ -1,0 +1,91 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /home/sam/EDA/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /home/sam/EDA/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+[INFO ODB-0127] Reading DEF file: /home/sam/EDA/OpenROAD-flow-scripts/flow/results/sky130hd/alu32/base/3_3_place_gp.def
+[INFO ODB-0128] Design: alu32
+[INFO ODB-0130]     Created 103 pins.
+[INFO ODB-0131]     Created 1618 components and 10659 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 5278 connections.
+[INFO ODB-0133]     Created 1470 nets and 4813 connections.
+[INFO ODB-0134] Finished DEF file: /home/sam/EDA/OpenROAD-flow-scripts/flow/results/sky130hd/alu32/base/3_3_place_gp.def
+[WARNING EST-0018] wire capacitance for corner default is zero. Use the set_wire_rc command to set wire resistance and capacitance.
+=== [PTD-GNN] Pre-Guidance Timing & Area ===
+wns max 0.00
+tns max 0.00
+Design area 10038 um^2 44% utilization.
+=== [PTD-GNN] Sourcing Guidance Tcl: results/runs_paper1/ptd_gnn_guidance.tcl ===
+[WARNING STA-0363] pin '_1292_' not found.
+[WARNING STA-0363] pin '_1293_' not found.
+[WARNING STA-0363] pin '_1294_' not found.
+[WARNING STA-0363] pin '_1295_' not found.
+[WARNING STA-0363] pin '_1296_' not found.
+[WARNING STA-0363] pin '_1297_' not found.
+[WARNING STA-0363] pin '_1299_' not found.
+[WARNING STA-0363] pin '_1301_' not found.
+[WARNING STA-0363] pin '_1303_' not found.
+[WARNING STA-0363] pin '_1307_' not found.
+[WARNING STA-0363] pin '_1308_' not found.
+[WARNING STA-0363] pin '_1309_' not found.
+[WARNING STA-0363] pin '_1310_' not found.
+[WARNING STA-0363] pin '_1311_' not found.
+[WARNING STA-0363] pin '_1312_' not found.
+[WARNING STA-0363] pin '_1313_' not found.
+[WARNING STA-0363] pin '_1314_' not found.
+[WARNING STA-0363] pin '_1315_' not found.
+[WARNING STA-0363] pin '_1316_' not found.
+[WARNING STA-0363] pin '_1317_' not found.
+[WARNING STA-0363] pin '_1318_' not found.
+[WARNING STA-0363] pin '_1319_' not found.
+[WARNING STA-0363] pin '_1320_' not found.
+[WARNING STA-0363] pin '_1329_' not found.
+[WARNING STA-0363] pin '_1331_' not found.
+[WARNING STA-0363] pin '_1333_' not found.
+[WARNING STA-0363] pin '_1334_' not found.
+[WARNING STA-0363] pin '_1335_' not found.
+[WARNING STA-0363] pin '_1337_' not found.
+[WARNING STA-0363] pin '_1340_' not found.
+[WARNING STA-0363] pin '_1342_' not found.
+[WARNING STA-0363] pin '_1343_' not found.
+[WARNING STA-0363] pin '_1346_' not found.
+[WARNING STA-0363] pin '_1347_' not found.
+[WARNING STA-0363] pin '_1348_' not found.
+[WARNING STA-0363] pin '_1350_' not found.
+[WARNING STA-0363] pin '_1351_' not found.
+[WARNING STA-0363] pin '_1352_' not found.
+[WARNING STA-0363] pin '_1356_' not found.
+[WARNING STA-0363] pin '_1357_' not found.
+[WARNING STA-0363] pin '_1358_' not found.
+[WARNING STA-0363] pin '_1359_' not found.
+[WARNING STA-0363] pin '_1360_' not found.
+[WARNING STA-0363] pin '_1361_' not found.
+[WARNING STA-0363] pin '_1362_' not found.
+[WARNING STA-0363] pin '_1363_' not found.
+[WARNING STA-0363] pin '_1364_' not found.
+[WARNING STA-0363] pin '_1365_' not found.
+[WARNING STA-0363] pin '_1366_' not found.
+[WARNING STA-0363] pin '_1368_' not found.
+[WARNING STA-0363] pin '_1369_' not found.
+[WARNING STA-0363] pin '_1370_' not found.
+[WARNING STA-0363] pin '_1371_' not found.
+[WARNING STA-0363] pin '_1373_' not found.
+[WARNING STA-0363] pin '_1375_' not found.
+[WARNING STA-0363] pin '_1376_' not found.
+[WARNING STA-0363] pin '_1377_' not found.
+[WARNING STA-0363] pin '_1378_' not found.
+[WARNING STA-0363] pin '_1379_' not found.
+[WARNING STA-0363] pin '_1380_' not found.
+[WARNING STA-0363] pin '_1381_' not found.
+[WARNING STA-0363] pin '_1382_' not found.
+[WARNING STA-0363] pin '_1384_' not found.
+[WARNING STA-0363] pin '_1387_' not found.
+[WARNING STA-0473] no valid objects specified for -to.
+[ERROR STA-0391] group_path command failed.
+[WARNING DPL-0003] -disallow_one_site_gaps is deprecated
+[INFO DPL-0006] Core area: 22846.91 um^2
+[INFO DPL-0007] Movable instances area: 66839.10 um^2
+[INFO DPL-0008] Fixed instances area within core: 391.63 um^2
+[INFO DPL-0009] Utilization: 294.3%
+[ERROR DPL-0038] Utilization greater than 100%, impossible to legalize

@@ -1,0 +1,11 @@
+{
+  "mode": "paper1",
+  "gnn_infer_s": 0.4219,
+  "bo_s": 0.0,
+  "sizing_count": 1287,
+  "buffer_trees": 525,
+  "flips": 0,
+  "pa_regions": 0,
+  "rc_regions": 0,
+  "path_groups": 3311
+}
