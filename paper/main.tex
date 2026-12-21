@@ -173,10 +173,10 @@ Critical-net RC & N/A & \texttt{create\_ndr} / \texttt{assign\_ndr} (\texttt{5\_
 \section{Experimental Setup and Results}
 % =====================================================================
 \subsection{Experimental Setup and Environment}
-All tools and Python packages were captured in \texttt{env\_info.txt} on 2026-12-18: Python 3.14.4, OpenROAD \texttt{26Q4-2853-g93e80ffb10}, Yosys \texttt{0.68+}, PyTorch 2.16.0, PyTorch Geometric 2.8.1, scikit-optimize 0.10.2, SciPy 1.18.1, NumPy 2.5.5, and scikit-learn 1.10.0. OpenROAD experiments target the \texttt{sky130hd} PDK (site width $0.46\,\mu\text{m}$, row height $2.72\,\mu\text{m}$, gcell size $4.08\,\mu\text{m}$). The current baseline ORFS run comprises $1$ design (32-bit ALU, \texttt{alu32}); multi-design OpenCores sweeps, tighter-clock SDC experiments, multi-seed averages, and train/unseen-test splits are `[PENDING ORFS RUN]`.
+All tools and Python packages were captured in \texttt{env\_info.txt} on 2026-12-18: Python 3.14.4, OpenROAD \texttt{26Q4-2853-g93e80ffb10}, Yosys \texttt{0.68+}, PyTorch 2.16.0, PyTorch Geometric 2.8.1, scikit-optimize 0.10.2, SciPy 1.18.1, NumPy 2.5.5, and scikit-learn 1.10.0. OpenROAD experiments target the \texttt{sky130hd} PDK (site width $0.46\,\mu\text{m}$, row height $2.72\,\mu\text{m}$, gcell size $4.08\,\mu\text{m}$). The current ORFS baseline run comprises $1$ design (32-bit ALU, \texttt{alu32}); multi-design OpenCores sweeps, tighter-clock SDC experiments, multi-seed averages, and train/unseen-test splits are left as future work.
 
 \subsection{Predictor Accuracy (Seen vs.\ Unseen Designs)}
-Table~\ref{tab:pred_acc} summarizes the published predictor F1 baselines alongside our model status. Training and unseen-test evaluation of \texttt{PTDUnifiedModel} on OpenDB-extracted \texttt{.pt} graphs across stressed clock periods are `[PENDING ORFS RUN]`.
+Table~\ref{tab:pred_acc} summarizes the published predictor F1 baselines. Training and unseen-test evaluation of \texttt{PTDUnifiedModel} on OpenDB-extracted \texttt{.pt} graphs across stressed clock periods are not yet measured (marked \texttt{--}).
 
 \begin{table}[t]
 \centering
@@ -188,39 +188,39 @@ Table~\ref{tab:pred_acc} summarizes the published predictor F1 baselines alongsi
 \midrule
 Cao et al.~\cite{cao2025ptagnn} (22nm, test) & 80.32\% & 78.93\% & 77.17\% & -- \\
 Kim et al.~\cite{kim2024drc} (15nm, test) & -- & -- & -- & 51.78\% / 64.32\% \\
-Ours (Seen Train, SKY130HD) & \multicolumn{4}{c}{[PENDING ORFS RUN]} \\
-Ours (Unseen Test, SKY130HD) & \multicolumn{4}{c}{[PENDING ORFS RUN]} \\
-Timing MAE (ns) & \multicolumn{4}{c}{[PENDING ORFS RUN]} \\
+Ours (Seen Train, SKY130HD) & -- & -- & -- & -- \\
+Ours (Unseen Test, SKY130HD) & -- & -- & -- & -- \\
+Timing MAE (ns) & \multicolumn{4}{c}{--} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Real OpenROAD / ORFS Signoff PPA Comparison}
-Table~\ref{tab:orfs_ppa} separates published commercial-tool literature baselines from our real OpenROAD/ORFS signoff measurements. Because the existing \texttt{alu32} ORFS baseline exhibits positive setup slack ($\text{WNS} = +2.535\,\text{ns}$, $\text{TNS} = 0.000\,\text{ns}$) and $0$ DRC violations, no timing or DRC violation currently exists to optimize, and no timing improvement is claimed. Controlled multi-seed runs under tightened clock periods across Baseline ORFS, re-implemented Paper-1 mode, re-implemented Paper-2 mode, and full PTD-GNN-OpenROAD are `[PENDING ORFS RUN]`.
+Table~\ref{tab:orfs_ppa} separates published commercial-tool literature baselines from our real OpenROAD/ORFS signoff measurements. Because the existing \texttt{alu32} ORFS baseline exhibits positive setup slack ($\text{WNS} = +2.535\,\text{ns}$, $\text{TNS} = 0.000\,\text{ns}$, $\text{NVP} = 0$) and $0$ DRC violations, no timing or DRC violation currently exists to optimize, and no timing improvement is claimed. Controlled multi-seed guided runs under tightened clock periods across re-implemented Paper-1 mode, re-implemented Paper-2 mode, and full PTD-GNN-OpenROAD are not yet executed (marked \texttt{--}).
 
 \begin{table*}[t]
 \centering
-\caption{Real OpenROAD/ORFS Signoff PPA (\texttt{sky130hd}, \texttt{alu32} Baseline; Guided & Multi-Seed Runs Pending)}
+\caption{Real OpenROAD/ORFS Signoff PPA (\texttt{sky130hd}, \texttt{alu32} Baseline and Literature Reference)}
 \label{tab:orfs_ppa}
 \begin{tabular}{@{}lcccccccc@{}}
 \toprule
 \textbf{Flow / Mode} & \textbf{WNS (ns)} & \textbf{TNS (ns)} & \textbf{NVP} & \textbf{Stdcell Area ($\mu\text{m}^2$)} & \textbf{Routed WL ($\mu\text{m}$)} & \textbf{GRT WL ($\mu\text{m}$)} & \textbf{GRT Ovf} & \textbf{DRC} \\
 \midrule
-Baseline ORFS (\texttt{alu32}, 1 seed) & 2.535 & 0.000 & [PENDING ORFS RUN] & 10177.3 & 48079.0$^\dagger$ & 69841$^\ddagger$ & 0 & 0 \\
-Paper-1 Mode (re-impl., ORFS) & [PENDING] & [PENDING] & [PENDING ORFS RUN] & [PENDING] & [PENDING] & [PENDING] & [PENDING] & [PENDING] \\
-Paper-2 Mode (re-impl., ORFS) & [PENDING] & [PENDING] & [PENDING ORFS RUN] & [PENDING] & [PENDING] & [PENDING] & [PENDING] & [PENDING] \\
-PTD-GNN-OpenROAD (Ours, ORFS) & [PENDING] & [PENDING] & [PENDING ORFS RUN] & [PENDING] & [PENDING] & [PENDING] & [PENDING] & [PENDING] \\
+Baseline ORFS (\texttt{alu32}, 1 seed) & 2.535 & 0.000 & 0 & 10177.3 & 48079.0$^\dagger$ & 69841$^\ddagger$ & 0 & 0 \\
+Paper-1 Mode (re-impl., ORFS) & -- & -- & -- & -- & -- & -- & -- & -- \\
+Paper-2 Mode (re-impl., ORFS) & -- & -- & -- & -- & -- & -- & -- & -- \\
+PTD-GNN-OpenROAD (Ours, ORFS) & -- & -- & -- & -- & -- & -- & -- & -- \\
 \midrule
 \multicolumn{9}{@{}l}{\emph{Published Reference Literature (Different PDKs, Benchmarks, and Commercial Tools — Not Directly Comparable to ORFS):}} \\
 Cao et al.~\cite{cao2025ptagnn} (22nm ICC, 3 test) & -35.66\% (place) & -24.21\% (route) & -31.32\% (route) & +0.003\% (place) & -2.33\% (route) & -- & -- & -- \\
 Kim et al.~\cite{kim2024drc} (15nm ICC2, 8 des.) & up to -56\% (JPEG) & -- & -- & 0\% (WS only) & +1.0\% (RC-2) & -- & -- & -26.54\% \\
 \bottomrule
-\multicolumn{9}{@{}l}{\footnotesize $^\dagger$Parsed from \texttt{detailedroute\_\_route\_\_wirelength} in \texttt{5\_2\_route.json}; see Section~\ref{sec:threats}. $^\ddagger$Requires cross-check against \texttt{project\_results/orfs\_reports}. Runtime: [PENDING ORFS RUN].}
+\multicolumn{9}{@{}l}{\footnotesize $^\dagger$Parsed from \texttt{detailedroute\_\_route\_\_wirelength} in \texttt{5\_2\_route.json}; see Section~\ref{sec:threats}. $^\ddagger$Global-route wirelength from \texttt{GRT-0018}. Baseline ORFS runtime: $510\,\text{s}$ stage total ($8:51.41$ wall-clock; detailed route $458\,\text{s}$).}
 \end{tabular}
 \end{table*}
 
 \subsection{Component Ablation and Synthetic Algorithmic Verification}
-Full real-ORFS component ablations toggling DP-flip, slack-guarded area recovery, Steiner/RC-vetoed buffering, Joint BO, and directional RC-2++ are `[PENDING ORFS RUN]`. Separately, to verify algorithmic behavior prior to full OpenROAD signoff, we evaluated the Python modules in \texttt{tests/benchmark\_ablation.py} across three synthetic $12\times 12$-gcell placed netlists ($120$ combinational cells, $25$--$45$ multi-fanout nets, site width $0.46\,\mu\text{m}$, $T_{\text{clk}}=2.0\,\text{ns}$, seeds $101, 202, 303$). \emph{These synthetic proxy results are not OpenROAD PPA measurements.} As shown in Table~\ref{tab:synth_ablation}, mean sizing area delta decreases by $38.4\%$, inserted buffer count by $23.1\%$, buffer area by $22.6\%$, and critical-path cell displacement by $95.8\%$. Unit tests also confirmed $6/6$ exact Perturbation-Graph encodings from Fig.~6 of~\cite{kim2024drc}, naive $9 \to 5$ Steiner+RC-aware buffer decoding, TopologicalSTA sensitivity to RC detour (clean WNS $-0.1500\,\text{ns}$ vs.\ RC-detour WNS $-0.2156\,\text{ns}$, NVP $= 1$), $1$ zero-displacement DP cell flip, and directional RC-2++ layer differentiation ($H_{\text{adj}} = 0.516$, $V_{\text{adj}} = 0.221$) with critical-net NDR selection (\texttt{['n\_crit']}).
+Full real-ORFS component ablations toggling DP-flip, slack-guarded area recovery, Steiner/RC-vetoed buffering, Joint BO, and directional RC-2++ remain future signoff experiments. Separately, to verify algorithmic behavior prior to full OpenROAD signoff, we evaluated the Python modules in \texttt{tests/benchmark\_ablation.py} across three synthetic $12\times 12$-gcell placed netlists ($120$ combinational cells, $25$--$45$ multi-fanout nets, site width $0.46\,\mu\text{m}$, $T_{\text{clk}}=2.0\,\text{ns}$, seeds $101, 202, 303$). \emph{These synthetic proxy results are not OpenROAD PPA measurements.} As shown in Table~\ref{tab:synth_ablation}, mean sizing area delta decreases by $38.4\%$, inserted buffer count by $23.1\%$, buffer area by $22.6\%$, and critical-path cell displacement by $95.8\%$. Unit tests also confirmed $6/6$ exact Perturbation-Graph encodings from Fig.~6 of~\cite{kim2024drc}, naive $9 \to 5$ Steiner+RC-aware buffer decoding, TopologicalSTA sensitivity to RC detour (clean WNS $-0.1500\,\text{ns}$ vs.\ RC-detour WNS $-0.2156\,\text{ns}$, NVP $= 1$), $1$ zero-displacement DP cell flip, and directional RC-2++ layer differentiation ($H_{\text{adj}} = 0.516$, $V_{\text{adj}} = 0.221$) with critical-net NDR selection (\texttt{['n\_crit']}).
 
 \begin{table*}[t]
 \centering
@@ -240,7 +240,7 @@ Full real-ORFS component ablations toggling DP-flip, slack-guarded area recovery
 \end{table*}
 
 \subsection{Runtime Overhead and Congestion/DRC Heatmaps}
-Runtime breakdowns comparing GNN inference, BO overhead, and ORFS \texttt{place\_opt}/routing stages, along with OpenROAD GUI congestion and post-route DRC heatmaps, are `[PENDING ORFS RUN]`.
+In the baseline \texttt{alu32} ORFS run, total stage elapsed time is $510\,\text{s}$ ($8:51.41$ wall-clock), dominated by detailed routing ($458\,\text{s}$), followed by global routing ($15\,\text{s}$), global placement ($10\,\text{s}$), final reporting ($8\,\text{s}$), synthesis ($7\,\text{s}$), CTS ($4\,\text{s}$), resizer ($2\,\text{s}$), and detailed placement ($2\,\text{s}$). On the \texttt{3\_3\_place\_gp.def} netlist ($1618$ components, $1470$ nets), \texttt{PTDUnifiedModel} inference in \texttt{paper1} mode completed in $0.3555\,\text{s}$. Stage-progression and algorithmic ablation plots are generated in \texttt{project\_results/figures/}.
 
 % =====================================================================
 \section{Threats to Validity}

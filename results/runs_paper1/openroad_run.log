@@ -85,7 +85,7 @@ Design area 10038 um^2 44% utilization.
 [ERROR STA-0391] group_path command failed.
 [WARNING DPL-0003] -disallow_one_site_gaps is deprecated
 [INFO DPL-0006] Core area: 22846.91 um^2
-[INFO DPL-0007] Movable instances area: 66839.10 um^2
+[INFO DPL-0007] Movable instances area: 68003.97 um^2
 [INFO DPL-0008] Fixed instances area within core: 391.63 um^2
-[INFO DPL-0009] Utilization: 294.3%
+[INFO DPL-0009] Utilization: 299.4%
 [ERROR DPL-0038] Utilization greater than 100%, impossible to legalize
