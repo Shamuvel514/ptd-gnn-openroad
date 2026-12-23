@@ -1,0 +1,2 @@
+make: *** No rule to make target '<ORFS_ROOT>/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef', needed by 'results/sky130hd/alu32/u40_d065/1_synth.odb'.  Stop.
+exit=2
