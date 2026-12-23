@@ -1,0 +1,68 @@
+alu32 base {'nodes': 1305, 'edges': 3311, 'sizing_labels': 1305, 'changed_sizes': 0, 'known_buffer_paths': 3311, 'buffered_paths': 0, 'unknown_buffer_paths': 0}
+alu32 u30_d055 {'nodes': 1298, 'edges': 3304, 'sizing_labels': 1298, 'changed_sizes': 0, 'known_buffer_paths': 3304, 'buffered_paths': 0, 'unknown_buffer_paths': 0}
+alu32 u30_d065 {'nodes': 1289, 'edges': 3295, 'sizing_labels': 1289, 'changed_sizes': 0, 'known_buffer_paths': 3295, 'buffered_paths': 0, 'unknown_buffer_paths': 0}
+alu32 u40_d055 {'nodes': 1306, 'edges': 3312, 'sizing_labels': 1306, 'changed_sizes': 0, 'known_buffer_paths': 3312, 'buffered_paths': 0, 'unknown_buffer_paths': 0}
+alu32 u40_d065 {'nodes': 1306, 'edges': 3312, 'sizing_labels': 1306, 'changed_sizes': 0, 'known_buffer_paths': 3312, 'buffered_paths': 0, 'unknown_buffer_paths': 0}
+alu32 u50_d055 {'nodes': 1292, 'edges': 3298, 'sizing_labels': 1292, 'changed_sizes': 0, 'known_buffer_paths': 3298, 'buffered_paths': 0, 'unknown_buffer_paths': 0}
+alu32 u50_d065 {'nodes': 1292, 'edges': 3298, 'sizing_labels': 1292, 'changed_sizes': 0, 'known_buffer_paths': 3298, 'buffered_paths': 0, 'unknown_buffer_paths': 0}
+gcd base {'nodes': 414, 'edges': 781, 'sizing_labels': 412, 'changed_sizes': 60, 'known_buffer_paths': 758, 'buffered_paths': 9, 'unknown_buffer_paths': 23}
+epoch 1/60 loss=3.684147
+epoch 10/60 loss=1.943250
+epoch 20/60 loss=1.545714
+epoch 30/60 loss=1.331037
+epoch 40/60 loss=1.179845
+epoch 50/60 loss=1.074374
+epoch 60/60 loss=0.979749
+{
+  "experiment": "Physical-features-only two-head pilot; GCD train, ALU32 held out, fixed epochs, no validation; not full model",
+  "seen_gcd": {
+    "target_drive_rank_macro_f1": 0.5620299558072455,
+    "resize_action_macro_f1": 0.38864630017954305,
+    "positive_buffer_stage_macro_f1": 0.5161290322580645,
+    "sizing_class_support": {
+      "0": 241,
+      "1": 61,
+      "2": 92,
+      "3": 12,
+      "5": 6
+    },
+    "buffer_class_support": {
+      "0": 3022,
+      "3": 10
+    },
+    "size_changes_in_reference": 60,
+    "buffered_stages_in_reference": 10,
+    "sizing_labeled_nodes": 412,
+    "buffer_labeled_stages": 3032,
+    "path_group_f1": null,
+    "pa_f1": null,
+    "rc_f1": null,
+    "timing_mae_ns": null
+  },
+  "unseen_alu32": {
+    "target_drive_rank_macro_f1": 0.18261060103693944,
+    "resize_action_macro_f1": null,
+    "positive_buffer_stage_macro_f1": null,
+    "sizing_class_support": {
+      "0": 8417,
+      "1": 333,
+      "2": 338
+    },
+    "buffer_class_support": {
+      "0": 92520
+    },
+    "size_changes_in_reference": 0,
+    "buffered_stages_in_reference": 0,
+    "sizing_labeled_nodes": 9088,
+    "buffer_labeled_stages": 92520,
+    "path_group_f1": null,
+    "pa_f1": null,
+    "rc_f1": null,
+    "timing_mae_ns": null
+  },
+  "run_counts": {
+    "train": 1,
+    "test": 7
+  }
+}
+Original paper and full-model checkpoint unchanged.

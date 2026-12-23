@@ -1,0 +1,19 @@
+=== 1. Core Pipeline & Paper 2 Fig. 6 Verification ===
+[PASS] Paper 2 Fig. 6 Perturbation Graph: matched all 6 exact encodings.
+[PASS] Buffer Matrix Decode: naive=9 bufs -> Steiner+RC-aware=5 bufs (area_delta=6.20, suppressed=0).
+[PASS] Joint BO vs PA-only BO: critical-path cell displacement = 0 sites (ours) vs 3 sites (Paper 2 PA-only).
+[PASS] OpenROAD Tcl guidance & RC adjustment scripts validated with tclsh.
+
+ALL VERIFICATION CHECKS PASSED.
+
+=== 2. Advanced STA / DP-Flip / Directional RC-2++ / ParEGO BO ===
+[PASS] TopologicalSTA: clean WNS=-0.1500 ns, RC-detour WNS=-0.2156 ns, NVP=1
+[PASS] Placement Opt: 1 zero-disp flips, crit net weight=1.115, GP density=0.522
+[PASS] Directional RC-2++ (H_adj=0.516, V_adj=0.221), NDR=['n_crit'], and ORFS ParEGO BO verified.
+
+ALL ADVANCED MODULE TESTS PASSED.
+
+=== 3. Quantitative 3-Regime Algorithmic Ablation ===
+ALU_32_LowUtil       | Sizing dArea: P1=+97.80 vs Ours=+67.40 | Bufs: P1=209 vs Ours=180 (-13.9%) | BufArea: P1=261.8 vs Ours=226.8 (-13.4%) | CritDisp(um): P2=3.31 vs Ours=0.41 (-87.5%) | WL_delta(um): P2=+2.30 vs Ours=-0.46 | RC_adj=5
+PA_Dense_Regime      | Sizing dArea: P1=+85.40 vs Ours=+46.80 | Bufs: P1=287 vs Ours=247 (-13.9%) | BufArea: P1=350.0 vs Ours=303.4 (-13.3%) | CritDisp(um): P2=3.29 vs Ours=0.00 (-100.0%) | WL_delta(um): P2=+1.38 vs Ours=+0.00 | RC_adj=5
+RC_Congested_Regime  | Sizing dArea: P1=+89.20 vs Ours=+54.60 | Bufs: P1=404 vs Ours=236 (-41.6%) | BufArea: P1=477.8 vs Ours=281.6 (-41.1%) | CritDisp(um): P2=3.29 vs Ours=0.00 (-100.0%) | WL_delta(um): P2=+1.38 vs Ours=+0.00 | RC_adj=5

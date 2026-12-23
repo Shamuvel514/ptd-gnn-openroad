@@ -1,0 +1,24 @@
+{
+  "scope": "BO-only run; no GNN applied",
+  "config": "/home/sam/EDA/OpenROAD-flow-scripts/flow/designs/sky130hd/alu32/config.mk",
+  "config_sha256": "288361fe1e63f88b40c4856823a50759a67db441dbdf895de4f93913188c2594",
+  "constraint_sdc_sha256": "909d6a56eaa48ce026458bda8fedbd1e95329a1b5b288dea91ffa9b00e5a05b9",
+  "clock_ns_for_normalization": 10.0,
+  "common_variables": {
+    "OPENROAD_EXE": "/home/sam/EDA/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad",
+    "NUM_CORES": 4,
+    "GPL_RANDOM_SEED": 42,
+    "GRT_SEED": 42,
+    "OR_SEED": 42,
+    "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 0.5,
+    "GLOBAL_ROUTE_USE_CUGR": 1
+  },
+  "tool_version": "26Q4-2853-g93e80ffb10",
+  "orfs_commit": "21789efbe81c8dc6da2a183d4a783cd0d28e4405",
+  "project_commit": "d9628601dca61e72d721d7f4d6d117dba4128f14",
+  "routing_knob": "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE",
+  "constraints": {
+    "max_area_ratio": 1.1,
+    "routing_ws_tolerance_ns": 0.05
+  }
+}

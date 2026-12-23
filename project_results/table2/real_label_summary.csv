@@ -1,0 +1,9 @@
+design,run,placement_cells,final_cells,matched_sizing_labels,upsized,downsized,unchanged,excluded,added_buffer_candidates
+alu32,base,1618,4076,1305,0,0,1305,313,6
+alu32,u30_d055,1694,5038,1298,0,0,1298,396,7
+alu32,u30_d065,1685,4972,1289,0,0,1289,396,7
+alu32,u40_d055,1619,4035,1306,0,0,1306,313,7
+alu32,u40_d065,1619,4030,1306,0,0,1306,313,7
+alu32,u50_d055,1521,3294,1292,0,0,1292,229,6
+alu32,u50_d065,1521,3334,1292,0,0,1292,229,6
+gcd,base,489,945,412,58,2,352,75,18

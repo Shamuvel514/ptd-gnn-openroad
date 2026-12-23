@@ -1,0 +1,559 @@
+[
+  {
+    "trial": 0,
+    "phase": "baseline",
+    "variant": "bo_20261221T092338282990Z_00",
+    "parameters": {},
+    "make_arguments": {
+      "OPENROAD_EXE": "/home/sam/EDA/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad",
+      "NUM_CORES": 4,
+      "GPL_RANDOM_SEED": 42,
+      "GRT_SEED": 42,
+      "OR_SEED": 42,
+      "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 0.5,
+      "GLOBAL_ROUTE_USE_CUGR": 1
+    },
+    "status": "ok",
+    "metrics": {
+      "worst_setup_slack_ns": 2.80409,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "setup_violation_count": 0,
+      "hold_tns_ns": 0.0,
+      "hold_violation_count": 0,
+      "stdcell_area_um2": 10217.3,
+      "routed_wl_um": 45359.0,
+      "grt_wl_um": 66447.0,
+      "drc": 0,
+      "nvp": null,
+      "grt_overflow": null,
+      "cugr_total_congestion": 0.0
+    },
+    "returncode": 0,
+    "sha256": {
+      "5_1_grt.log": "4657035775deb1c67c6a903121d6306b818df91684831b5407d586eb63c227a1",
+      "6_report.json": "5a10ef1668eb4de3b12cbfa80a20d17ed9a3668e18ced132ba9428a45105d2a1",
+      "5_2_route.log": "f59f2b953653d4acd535f5e128cc008de05459aa80ab100c92ee35c37c15ecb2",
+      "5_1_grt.json": "38a82420a830a7ef942926214988d5e782eab75d1d158691684f0a5880fea16a",
+      "5_2_route.json": "d1fc244e472ed4498d8ab6cf747b6411d4e3c8fce011821624ece1894a2b62f4",
+      "6_report.log": "bf18d78917d7d6e875b96763ed79169e76bbabec0468a57d491c050569fe77ba"
+    },
+    "final_sdc_sha256": "bb9951ef3f2a377eb4dd3a7fbfed99ea671c45130879e167744df71167f2b799",
+    "runtime_s": 509.87,
+    "resumed_from": "/home/sam/EDA/OpenROAD-flow-scripts/ptd-gnn-openroad/project_results/bayesian_optimization/bo_20261221T092338282990Z/00_baseline"
+  },
+  {
+    "trial": 1,
+    "phase": "timing",
+    "variant": "bo_20261223T054432214795Z_01",
+    "parameters": {
+      "CORE_UTILIZATION": 50,
+      "PLACE_DENSITY": 0.65,
+      "SETUP_SLACK_MARGIN": 0.0
+    },
+    "make_arguments": {
+      "OPENROAD_EXE": "/home/sam/EDA/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad",
+      "NUM_CORES": 4,
+      "GPL_RANDOM_SEED": 42,
+      "GRT_SEED": 42,
+      "OR_SEED": 42,
+      "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 0.5,
+      "GLOBAL_ROUTE_USE_CUGR": 1,
+      "CORE_UTILIZATION": 50,
+      "PLACE_DENSITY": 0.65,
+      "SETUP_SLACK_MARGIN": 0.0
+    },
+    "status": "ok",
+    "metrics": {
+      "worst_setup_slack_ns": 2.25408,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "setup_violation_count": 0,
+      "hold_tns_ns": 0.0,
+      "hold_violation_count": 0,
+      "stdcell_area_um2": 9999.59,
+      "routed_wl_um": 42620.0,
+      "grt_wl_um": 63480.0,
+      "drc": 0,
+      "nvp": null,
+      "grt_overflow": null,
+      "cugr_total_congestion": 0.0
+    },
+    "returncode": 0,
+    "sha256": {
+      "5_1_grt.log": "521f129354e97aa372a7949f18956ced1b2a5f49d8c9a2b97437a30ff7507dde",
+      "6_report.json": "31584279a188d1ac84c0d359251f956ac852d7c8cd994eb7a8aa1679663997ca",
+      "5_2_route.log": "f7def364e6725e4857a89395a9ce007173698bae30e12f0203e03f127939c18c",
+      "5_1_grt.json": "b003ecb9155fc7f1b5346af686a02f104c30a81d8e2084029fbd2bd97bf7a177",
+      "5_2_route.json": "68d8f6a30154c1068cdaaac9ef05b2a802d3b5e5ff7a1836f4820b1eb9c65ff4",
+      "6_report.log": "5856a7e6b03000944e358b18c74e337b5569e969ccf8f799d33869720db836a0"
+    },
+    "final_sdc_sha256": "bb9951ef3f2a377eb4dd3a7fbfed99ea671c45130879e167744df71167f2b799",
+    "runtime_s": 1022.7,
+    "objective": 105.29426584044708,
+    "feasible": false
+  },
+  {
+    "trial": 2,
+    "phase": "timing",
+    "variant": "bo_20261223T054432214795Z_02",
+    "parameters": {
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.6,
+      "SETUP_SLACK_MARGIN": 2.5
+    },
+    "make_arguments": {
+      "OPENROAD_EXE": "/home/sam/EDA/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad",
+      "NUM_CORES": 4,
+      "GPL_RANDOM_SEED": 42,
+      "GRT_SEED": 42,
+      "OR_SEED": 42,
+      "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 0.5,
+      "GLOBAL_ROUTE_USE_CUGR": 1,
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.6,
+      "SETUP_SLACK_MARGIN": 2.5
+    },
+    "status": "ok",
+    "metrics": {
+      "worst_setup_slack_ns": 2.7945,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "setup_violation_count": 0,
+      "hold_tns_ns": 0.0,
+      "hold_violation_count": 0,
+      "stdcell_area_um2": 10313.6,
+      "routed_wl_um": 45317.0,
+      "grt_wl_um": 66184.0,
+      "drc": 0,
+      "nvp": null,
+      "grt_overflow": null,
+      "cugr_total_congestion": 0.0
+    },
+    "returncode": 0,
+    "sha256": {
+      "5_1_grt.log": "2efc362f3b57f5a029a842d0b9e359e502b9287aa3621574080a75212423b693",
+      "6_report.json": "fe75f59fc482cca68859a85f362e06f9450292b3ee758c6e5960b8090a242878",
+      "5_2_route.log": "9968e62799a4f654f9075f048b4dac0547c6bb79ca86f1c29a53400144abaecc",
+      "5_1_grt.json": "7d0771b21c72308e7f504814570b192dde9f5c16a911aa5d16aa05f9709573b9",
+      "5_2_route.json": "64f5d3e636f46552a7c78b7718d11265c5c365e6226cb0f445728ae61755b49e",
+      "6_report.log": "a8cb3168144eff823c67a82ad0df77426d4f415a84083c57bea47bb47fc67902"
+    },
+    "final_sdc_sha256": "bb9951ef3f2a377eb4dd3a7fbfed99ea671c45130879e167744df71167f2b799",
+    "runtime_s": 392.22,
+    "objective": 99.83663850381217,
+    "feasible": false
+  },
+  {
+    "trial": 3,
+    "phase": "timing",
+    "variant": "bo_20261223T054432214795Z_03",
+    "parameters": {
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.55,
+      "SETUP_SLACK_MARGIN": 2.5
+    },
+    "make_arguments": {
+      "OPENROAD_EXE": "/home/sam/EDA/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad",
+      "NUM_CORES": 4,
+      "GPL_RANDOM_SEED": 42,
+      "GRT_SEED": 42,
+      "OR_SEED": 42,
+      "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 0.5,
+      "GLOBAL_ROUTE_USE_CUGR": 1,
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.55,
+      "SETUP_SLACK_MARGIN": 2.5
+    },
+    "status": "ok",
+    "metrics": {
+      "worst_setup_slack_ns": 2.43766,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "setup_violation_count": 0,
+      "hold_tns_ns": 0.0,
+      "hold_violation_count": 0,
+      "stdcell_area_um2": 10207.3,
+      "routed_wl_um": 46709.0,
+      "grt_wl_um": 66509.0,
+      "drc": 0,
+      "nvp": null,
+      "grt_overflow": null,
+      "cugr_total_congestion": 0.0
+    },
+    "returncode": 0,
+    "sha256": {
+      "5_1_grt.log": "9d568e004d6cd51b09f1f033d2bf8254420a491845aa1834955b6a18d233c94d",
+      "6_report.json": "fdfeb592ba13036e5699bc635b3cffb6fa3b5ee3d7603f175bab5e06efd65630",
+      "5_2_route.log": "833f75f757bd58e6abbdd8a24b6642099078e830ace547162434248138435e1e",
+      "5_1_grt.json": "19dda161768ac007f00146d4b6f573e70d79171c6f646c5a9e820b6c1c669322",
+      "5_2_route.json": "a22b8319b886e0fa31f19c26de93e4e72c1ba3efba9cb8218f24a0afb126e42a",
+      "6_report.log": "f48b084e71b3663a868feb350e9ff4a9204e0d4a1f026d46eae936edad1a4c3b"
+    },
+    "final_sdc_sha256": "bb9951ef3f2a377eb4dd3a7fbfed99ea671c45130879e167744df71167f2b799",
+    "runtime_s": 434.93,
+    "objective": 103.440514425357,
+    "feasible": false
+  },
+  {
+    "trial": 4,
+    "phase": "timing",
+    "variant": "bo_20261223T054432214795Z_04",
+    "parameters": {
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.65,
+      "SETUP_SLACK_MARGIN": 2.5
+    },
+    "make_arguments": {
+      "OPENROAD_EXE": "/home/sam/EDA/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad",
+      "NUM_CORES": 4,
+      "GPL_RANDOM_SEED": 42,
+      "GRT_SEED": 42,
+      "OR_SEED": 42,
+      "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 0.5,
+      "GLOBAL_ROUTE_USE_CUGR": 1,
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.65,
+      "SETUP_SLACK_MARGIN": 2.5
+    },
+    "status": "ok",
+    "metrics": {
+      "worst_setup_slack_ns": 2.96794,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "setup_violation_count": 0,
+      "hold_tns_ns": 0.0,
+      "hold_violation_count": 0,
+      "stdcell_area_um2": 10298.6,
+      "routed_wl_um": 44243.0,
+      "grt_wl_um": 63804.0,
+      "drc": 0,
+      "nvp": null,
+      "grt_overflow": null,
+      "cugr_total_congestion": 0.0
+    },
+    "returncode": 0,
+    "sha256": {
+      "5_1_grt.log": "c79560be75d613fb3a1c16f29c50d7f5efa778a05011ece7ea803cde09e4aa88",
+      "6_report.json": "da38bd0ccd86449fcd5ddf9653aee9884ad2973ee51de4af6bd142ade20b9a9d",
+      "5_2_route.log": "a0c9017ccfd64607f08da249b80fba44173b16e625abe260e081e9391f392f9e",
+      "5_1_grt.json": "89782f53918d53e2e6eff902621c7d486fcc699349a0d842984bea1e18af9273",
+      "5_2_route.json": "08531d55814c91864d0ab88d8395d72b6a66caa3d5c397c1102cdaed19251a6c",
+      "6_report.log": "6ec99fc4894c00df98a81f2b8cb7c90dc45aabae61254c5f9246906176cd457a"
+    },
+    "final_sdc_sha256": "bb9951ef3f2a377eb4dd3a7fbfed99ea671c45130879e167744df71167f2b799",
+    "runtime_s": 502.14,
+    "objective": -0.27663485815234945,
+    "feasible": true
+  },
+  {
+    "trial": 5,
+    "phase": "timing",
+    "variant": "bo_20261223T054432214795Z_05",
+    "parameters": {
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.7,
+      "SETUP_SLACK_MARGIN": 2.5
+    },
+    "make_arguments": {
+      "OPENROAD_EXE": "/home/sam/EDA/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad",
+      "NUM_CORES": 4,
+      "GPL_RANDOM_SEED": 42,
+      "GRT_SEED": 42,
+      "OR_SEED": 42,
+      "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 0.5,
+      "GLOBAL_ROUTE_USE_CUGR": 1,
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.7,
+      "SETUP_SLACK_MARGIN": 2.5
+    },
+    "status": "ok",
+    "metrics": {
+      "worst_setup_slack_ns": 2.86887,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "setup_violation_count": 0,
+      "hold_tns_ns": 0.0,
+      "hold_violation_count": 0,
+      "stdcell_area_um2": 10231.1,
+      "routed_wl_um": 43669.0,
+      "grt_wl_um": 63438.0,
+      "drc": 0,
+      "nvp": null,
+      "grt_overflow": null,
+      "cugr_total_congestion": 0.0
+    },
+    "returncode": 0,
+    "sha256": {
+      "5_1_grt.log": "dfb79bee4365efa040038a499531ff443ea3a808f9c508cdde45a09310cf8d3f",
+      "6_report.json": "be17c5705218fab85be349b3cd33dd6529205246abbbcc560d621e185fb5a834",
+      "5_2_route.log": "eae03cd6389f62de2cd084e9c16a165846d13adddc065f70bc8d553c323a962d",
+      "5_1_grt.json": "d86fea412a1cf682d27265ea61eafc23d6a1e1758740ceb581f5f6a118c8aa25",
+      "5_2_route.json": "43a12b0fe7812f460dd5d0c8d87f5976b6aeac18fbb057e767ded8087d944de3",
+      "6_report.log": "8647aa67dbe641333ef562dacf7ff87440904c3eaaa82c8c6f3b8842cf914c8e"
+    },
+    "final_sdc_sha256": "bb9951ef3f2a377eb4dd3a7fbfed99ea671c45130879e167744df71167f2b799",
+    "runtime_s": 458.98,
+    "objective": -0.26685998699264973,
+    "feasible": true
+  },
+  {
+    "trial": 6,
+    "phase": "timing",
+    "variant": "bo_20261223T054432214795Z_06",
+    "parameters": {
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.7,
+      "SETUP_SLACK_MARGIN": 1.5
+    },
+    "make_arguments": {
+      "OPENROAD_EXE": "/home/sam/EDA/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad",
+      "NUM_CORES": 4,
+      "GPL_RANDOM_SEED": 42,
+      "GRT_SEED": 42,
+      "OR_SEED": 42,
+      "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 0.5,
+      "GLOBAL_ROUTE_USE_CUGR": 1,
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.7,
+      "SETUP_SLACK_MARGIN": 1.5
+    },
+    "status": "ok",
+    "metrics": {
+      "worst_setup_slack_ns": 2.86887,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "setup_violation_count": 0,
+      "hold_tns_ns": 0.0,
+      "hold_violation_count": 0,
+      "stdcell_area_um2": 10231.1,
+      "routed_wl_um": 43669.0,
+      "grt_wl_um": 63438.0,
+      "drc": 0,
+      "nvp": null,
+      "grt_overflow": null,
+      "cugr_total_congestion": 0.0
+    },
+    "returncode": 0,
+    "sha256": {
+      "5_1_grt.log": "9097c2fba7d9b0de7ad65db12bcc881e38391788ff9d134a4c55cb12b00fe789",
+      "6_report.json": "be17c5705218fab85be349b3cd33dd6529205246abbbcc560d621e185fb5a834",
+      "5_2_route.log": "a5f1000f79277d956dbcada1a8bfad19f308d8ba709be25eaebd9aa4ce5067c8",
+      "5_1_grt.json": "32897d3264274ec5f209ca54d4ea65c14d8d9e5fca2995b66415614c25db4758",
+      "5_2_route.json": "43a12b0fe7812f460dd5d0c8d87f5976b6aeac18fbb057e767ded8087d944de3",
+      "6_report.log": "d1f226ef143f845fdbd53489f44cfa6d6a3f56531696d0a71baa150b4dbdff76"
+    },
+    "final_sdc_sha256": "bb9951ef3f2a377eb4dd3a7fbfed99ea671c45130879e167744df71167f2b799",
+    "runtime_s": 477.28,
+    "objective": -0.26685998699264973,
+    "feasible": true
+  },
+  {
+    "trial": 7,
+    "phase": "routing",
+    "variant": "bo_20261223T054432214795Z_07",
+    "parameters": {
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.65,
+      "SETUP_SLACK_MARGIN": 2.5,
+      "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 0.1
+    },
+    "make_arguments": {
+      "OPENROAD_EXE": "/home/sam/EDA/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad",
+      "NUM_CORES": 4,
+      "GPL_RANDOM_SEED": 42,
+      "GRT_SEED": 42,
+      "OR_SEED": 42,
+      "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 0.1,
+      "GLOBAL_ROUTE_USE_CUGR": 1,
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.65,
+      "SETUP_SLACK_MARGIN": 2.5
+    },
+    "status": "ok",
+    "metrics": {
+      "worst_setup_slack_ns": 2.9584,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "setup_violation_count": 0,
+      "hold_tns_ns": 0.0,
+      "hold_violation_count": 0,
+      "stdcell_area_um2": 10298.6,
+      "routed_wl_um": 44158.0,
+      "grt_wl_um": 63514.0,
+      "drc": 0,
+      "nvp": null,
+      "grt_overflow": null,
+      "cugr_total_congestion": 0.0
+    },
+    "returncode": 0,
+    "sha256": {
+      "5_1_grt.log": "01d12bfd18c3c8a927f17ebef70b4d8daf917961060c2977e2e156a419e6416d",
+      "6_report.json": "48aac310663d946204c574656f6eb15f3d347e2f08dafd29bad76a7dab350221",
+      "5_2_route.log": "78b4cf3bf32a82aac818d27612fac835d92197a49f0a1636594da5c7ca19c2fe",
+      "5_1_grt.json": "4926d3ece1fdcf5f78aa9f97a1cf5ae188dd4ef2286309e187745acf88f50a58",
+      "5_2_route.json": "92879f6b0f8827bb8e4101f101b9c7a40a841ef1f87fe0b9249279512a8e04df",
+      "6_report.log": "d8971e841131a5eb9cf3dbc97e80dd2a3c9720ab2dd8be0345a92e3f45cd8a62"
+    },
+    "final_sdc_sha256": "bb9951ef3f2a377eb4dd3a7fbfed99ea671c45130879e167744df71167f2b799",
+    "runtime_s": 506.28,
+    "objective": 1.2654899646534934,
+    "feasible": true
+  },
+  {
+    "trial": 8,
+    "phase": "routing",
+    "variant": "bo_20261223T054432214795Z_08",
+    "parameters": {
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.65,
+      "SETUP_SLACK_MARGIN": 2.5,
+      "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 1.0
+    },
+    "make_arguments": {
+      "OPENROAD_EXE": "/home/sam/EDA/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad",
+      "NUM_CORES": 4,
+      "GPL_RANDOM_SEED": 42,
+      "GRT_SEED": 42,
+      "OR_SEED": 42,
+      "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 1.0,
+      "GLOBAL_ROUTE_USE_CUGR": 1,
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.65,
+      "SETUP_SLACK_MARGIN": 2.5
+    },
+    "status": "ok",
+    "metrics": {
+      "worst_setup_slack_ns": 2.92906,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "setup_violation_count": 0,
+      "hold_tns_ns": 0.0,
+      "hold_violation_count": 0,
+      "stdcell_area_um2": 10298.6,
+      "routed_wl_um": 44526.0,
+      "grt_wl_um": 65274.0,
+      "drc": 0,
+      "nvp": null,
+      "grt_overflow": null,
+      "cugr_total_congestion": 0.0
+    },
+    "returncode": 0,
+    "sha256": {
+      "5_1_grt.log": "20377369a844651283175ac601ecfb7015ed7dfe8386c88ff8b84db437fc2d73",
+      "6_report.json": "e519c6341424af2244f53b77adc4e7ede3f961c5a17b2999d85b8064686317a2",
+      "5_2_route.log": "2e6bef0423189be2b5b6bb6864af22366e10579249b2dd0fd93a89f10bdcc911",
+      "5_1_grt.json": "11021972a82843b634dfd8ff0741597ed44bff55083eb48d83e72593eeb6e522",
+      "5_2_route.json": "ef137be67bb20917dd3a1c70b7a688ecd64019d38fe77a19579128e6c1993ad3",
+      "6_report.log": "f5cc67625265148b42ee3271f0f87b4a1ec0e1c814f7bb497177f8ee8771fb52"
+    },
+    "final_sdc_sha256": "bb9951ef3f2a377eb4dd3a7fbfed99ea671c45130879e167744df71167f2b799",
+    "runtime_s": 432.04,
+    "objective": 1.2789004734068445,
+    "feasible": false
+  },
+  {
+    "trial": 9,
+    "phase": "routing",
+    "variant": "bo_20261223T054432214795Z_09",
+    "parameters": {
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.65,
+      "SETUP_SLACK_MARGIN": 2.5,
+      "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 0.25
+    },
+    "make_arguments": {
+      "OPENROAD_EXE": "/home/sam/EDA/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad",
+      "NUM_CORES": 4,
+      "GPL_RANDOM_SEED": 42,
+      "GRT_SEED": 42,
+      "OR_SEED": 42,
+      "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 0.25,
+      "GLOBAL_ROUTE_USE_CUGR": 1,
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.65,
+      "SETUP_SLACK_MARGIN": 2.5
+    },
+    "status": "ok",
+    "metrics": {
+      "worst_setup_slack_ns": 2.90394,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "setup_violation_count": 0,
+      "hold_tns_ns": 0.0,
+      "hold_violation_count": 0,
+      "stdcell_area_um2": 10308.6,
+      "routed_wl_um": 44385.0,
+      "grt_wl_um": 63714.0,
+      "drc": 0,
+      "nvp": null,
+      "grt_overflow": null,
+      "cugr_total_congestion": 0.0
+    },
+    "returncode": 0,
+    "sha256": {
+      "5_1_grt.log": "c118f520e0dbc7f735707a17ea2b13d617ba7b01ff436e4bdd007a08c19f18fe",
+      "6_report.json": "c6765b93fe88b54e0f1a220513c5ace40e4cd991d66c0565bdd341a83287a051",
+      "5_2_route.log": "cb53d95cf811b687ed1e48927ada7ce3e571f8bf42ae67cb75e50a4273ee21d6",
+      "5_1_grt.json": "0306c987e66bc6c3d3bef07e5849cf42b2cb8ec4c1ca186ce54df0541428e2b6",
+      "5_2_route.json": "0ce5bda39557b8814a00e6d45e3cd80e4d7985512eb411a4d39cb132e28c709d",
+      "6_report.log": "48fa2421bcf75dedec7493ac1ee7f184f7a1db56418022ac3927c129da1523cf"
+    },
+    "final_sdc_sha256": "bb9951ef3f2a377eb4dd3a7fbfed99ea671c45130879e167744df71167f2b799",
+    "runtime_s": 562.06,
+    "objective": 101.41119434090427,
+    "feasible": false
+  },
+  {
+    "trial": 10,
+    "phase": "routing",
+    "variant": "bo_20261223T054432214795Z_10",
+    "parameters": {
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.65,
+      "SETUP_SLACK_MARGIN": 2.5,
+      "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 0.65
+    },
+    "make_arguments": {
+      "OPENROAD_EXE": "/home/sam/EDA/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad",
+      "NUM_CORES": 4,
+      "GPL_RANDOM_SEED": 42,
+      "GRT_SEED": 42,
+      "OR_SEED": 42,
+      "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 0.65,
+      "GLOBAL_ROUTE_USE_CUGR": 1,
+      "CORE_UTILIZATION": 30,
+      "PLACE_DENSITY": 0.65,
+      "SETUP_SLACK_MARGIN": 2.5
+    },
+    "status": "ok",
+    "metrics": {
+      "worst_setup_slack_ns": 2.98686,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "setup_violation_count": 0,
+      "hold_tns_ns": 0.0,
+      "hold_violation_count": 0,
+      "stdcell_area_um2": 10298.6,
+      "routed_wl_um": 44158.0,
+      "grt_wl_um": 64163.0,
+      "drc": 0,
+      "nvp": null,
+      "grt_overflow": null,
+      "cugr_total_congestion": 0.0
+    },
+    "returncode": 0,
+    "sha256": {
+      "5_1_grt.log": "0f09fd24307ada27400210b7156823db023b95307aca2fda80e6c276cd9cb273",
+      "6_report.json": "ec455c2ff2ef9b3beaef314148253f51cb3e2071747f1befb8ca4c25b4c74167",
+      "5_2_route.log": "fe0348cb2a9850518fd38eaadcc3aa0c28238db9e39247767b6f0fd470f5ef20",
+      "5_1_grt.json": "1d560d7c052dcdd120ed4c1860df2ac83c717c5405e3a1fafe471c57d4af94c3",
+      "5_2_route.json": "23d55b1c2d11635f796ad7ce6d78f1321d8eebbd065d76310c54fe8c9a8e818c",
+      "6_report.log": "69b7a31074f0d453babb56ac467e8bd468e06c4c7f1205400f8d0afd212daaec"
+    },
+    "final_sdc_sha256": "bb9951ef3f2a377eb4dd3a7fbfed99ea671c45130879e167744df71167f2b799",
+    "runtime_s": 564.81,
+    "objective": 1.267443401227003,
+    "feasible": true
+  }
+]

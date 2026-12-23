@@ -1,0 +1,8 @@
+Run,Worst_setup_slack_ns,TNS_ns,NVP,Setup_violation_count,Stdcell_area_um2,Routed_WL_um,GRT_WL_um,GRT_overflow,DRC,Placement_ODB,Final_ODB,DRC_report,Training_guidance_verified
+base,2.53492,0,,0,10177.3,48079,69841,,0,True,True,True,False
+u30_d055,2.53303,0,,0,10247.3,47485,67330,,0,True,True,True,False
+u30_d065,2.73367,0,,0,10216,44077,64439,,0,True,True,True,False
+u40_d055,2.5645,0,,0,10226.1,46549,67150,,0,True,True,True,False
+u40_d065,2.46675,0,,0,10239.8,45252,65750,,0,True,True,True,False
+u50_d055,2.5792,0,,0,9974.57,41717,62072,,0,True,True,True,False
+u50_d065,2.49347,0,,0,9974.57,42133,62638,,0,True,True,True,False

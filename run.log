@@ -1,0 +1,14 @@
+== u30_d055
+== u30_d065
+== u40_d055
+== u40_d065
+== u50_d055
+== u50_d065
+Traceback (most recent call last):
+  File "/home/sam/EDA/OpenROAD-flow-scripts/ptd-gnn-openroad/experiments/make_dataset.py", line 62, in <module>
+    main()
+    ~~~~^^
+  File "/home/sam/EDA/OpenROAD-flow-scripts/ptd-gnn-openroad/experiments/make_dataset.py", line 29, in main
+    run, out_dir = sys.argv[1], sys.argv[2]
+                   ~~~~~~~~^^^
+IndexError: list index out of range

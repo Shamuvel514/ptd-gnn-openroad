@@ -1,0 +1,18 @@
++ ORFS=/home/sam/EDA/OpenROAD-flow-scripts/flow
++ REPO=/home/sam/EDA/OpenROAD-flow-scripts/ptd-gnn-openroad
++ LOGS=/home/sam/EDA/OpenROAD-flow-scripts/ptd-gnn-openroad/experiments/results/logs
++ mkdir -p /home/sam/EDA/OpenROAD-flow-scripts/ptd-gnn-openroad/experiments/results/logs
++ CONFIG=./designs/sky130hd/alu32/config.mk
++ cd /home/sam/EDA/OpenROAD-flow-scripts/flow
++ for u in 30 40 50
++ for d in 0.55 0.65
++ V=u30_d055
++ echo '== u30_d055'
+== u30_d055
++ make DESIGN_CONFIG=./designs/sky130hd/alu32/config.mk FLOW_VARIANT=u30_d055 CORE_UTILIZATION=30 PLACE_DENSITY=0.55
++ echo exit=0
++ for d in 0.55 0.65
++ V=u30_d065
++ echo '== u30_d065'
+== u30_d065
++ make DESIGN_CONFIG=./designs/sky130hd/alu32/config.mk FLOW_VARIANT=u30_d065 CORE_UTILIZATION=30 PLACE_DENSITY=0.65

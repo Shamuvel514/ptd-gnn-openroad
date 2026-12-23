@@ -1,0 +1,52 @@
+{
+  "experiment": "Physical-features-only two-head pilot; GCD train, ALU32 held out, fixed epochs, no validation; not full model",
+  "seen_gcd": {
+    "target_drive_rank_macro_f1": 0.5620299558072455,
+    "resize_action_macro_f1": 0.38864630017954305,
+    "positive_buffer_stage_macro_f1": 0.5161290322580645,
+    "sizing_class_support": {
+      "0": 241,
+      "1": 61,
+      "2": 92,
+      "3": 12,
+      "5": 6
+    },
+    "buffer_class_support": {
+      "0": 3022,
+      "3": 10
+    },
+    "size_changes_in_reference": 60,
+    "buffered_stages_in_reference": 10,
+    "sizing_labeled_nodes": 412,
+    "buffer_labeled_stages": 3032,
+    "path_group_f1": null,
+    "pa_f1": null,
+    "rc_f1": null,
+    "timing_mae_ns": null
+  },
+  "unseen_alu32": {
+    "target_drive_rank_macro_f1": 0.18261060103693944,
+    "resize_action_macro_f1": null,
+    "positive_buffer_stage_macro_f1": null,
+    "sizing_class_support": {
+      "0": 8417,
+      "1": 333,
+      "2": 338
+    },
+    "buffer_class_support": {
+      "0": 92520
+    },
+    "size_changes_in_reference": 0,
+    "buffered_stages_in_reference": 0,
+    "sizing_labeled_nodes": 9088,
+    "buffer_labeled_stages": 92520,
+    "path_group_f1": null,
+    "pa_f1": null,
+    "rc_f1": null,
+    "timing_mae_ns": null
+  },
+  "run_counts": {
+    "train": 1,
+    "test": 7
+  }
+}

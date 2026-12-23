@@ -1,0 +1,7 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+EXTRACTED CELLS: 489
+SAVED: /home/sam/EDA/OpenROAD-flow-scripts/ptd-gnn-openroad/experiments/real_data/gcd/base/3_3_place_gp.tsv

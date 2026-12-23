@@ -1,0 +1,8 @@
+instance,master
+clkbuf_0_clk,sky130_fd_sc_hd__clkbuf_16
+clkbuf_2_0__f_clk,sky130_fd_sc_hd__clkbuf_16
+clkbuf_2_1__f_clk,sky130_fd_sc_hd__clkbuf_16
+clkbuf_2_2__f_clk,sky130_fd_sc_hd__clkbuf_16
+clkbuf_2_3__f_clk,sky130_fd_sc_hd__clkbuf_16
+clkload0,sky130_fd_sc_hd__bufinv_16
+clkload1,sky130_fd_sc_hd__clkbuf_8

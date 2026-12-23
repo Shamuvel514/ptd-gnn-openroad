@@ -1,0 +1,7 @@
+{
+  "worst_setup_slack_gain_ns": 0.15431000000000017,
+  "routed_wirelength_reduction_pct": 2.6477656032981325,
+  "stdcell_area_reduction_pct": -0.7957092382527781,
+  "drc_reduction_count": 0,
+  "tns_gain_ns": 0.0
+}

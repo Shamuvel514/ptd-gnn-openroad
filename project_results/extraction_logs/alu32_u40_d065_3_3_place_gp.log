@@ -1,0 +1,6 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+EXTRACTED CELLS: 1619
+SAVED: /home/sam/EDA/OpenROAD-flow-scripts/ptd-gnn-openroad/experiments/real_data/alu32/u40_d065/3_3_place_gp.tsv

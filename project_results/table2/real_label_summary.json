@@ -1,0 +1,98 @@
+[
+    {
+        "design": "alu32",
+        "run": "base",
+        "placement_cells": 1618,
+        "final_cells": 4076,
+        "matched_sizing_labels": 1305,
+        "upsized": 0,
+        "downsized": 0,
+        "unchanged": 1305,
+        "excluded": 313,
+        "added_buffer_candidates": 6
+    },
+    {
+        "design": "alu32",
+        "run": "u30_d055",
+        "placement_cells": 1694,
+        "final_cells": 5038,
+        "matched_sizing_labels": 1298,
+        "upsized": 0,
+        "downsized": 0,
+        "unchanged": 1298,
+        "excluded": 396,
+        "added_buffer_candidates": 7
+    },
+    {
+        "design": "alu32",
+        "run": "u30_d065",
+        "placement_cells": 1685,
+        "final_cells": 4972,
+        "matched_sizing_labels": 1289,
+        "upsized": 0,
+        "downsized": 0,
+        "unchanged": 1289,
+        "excluded": 396,
+        "added_buffer_candidates": 7
+    },
+    {
+        "design": "alu32",
+        "run": "u40_d055",
+        "placement_cells": 1619,
+        "final_cells": 4035,
+        "matched_sizing_labels": 1306,
+        "upsized": 0,
+        "downsized": 0,
+        "unchanged": 1306,
+        "excluded": 313,
+        "added_buffer_candidates": 7
+    },
+    {
+        "design": "alu32",
+        "run": "u40_d065",
+        "placement_cells": 1619,
+        "final_cells": 4030,
+        "matched_sizing_labels": 1306,
+        "upsized": 0,
+        "downsized": 0,
+        "unchanged": 1306,
+        "excluded": 313,
+        "added_buffer_candidates": 7
+    },
+    {
+        "design": "alu32",
+        "run": "u50_d055",
+        "placement_cells": 1521,
+        "final_cells": 3294,
+        "matched_sizing_labels": 1292,
+        "upsized": 0,
+        "downsized": 0,
+        "unchanged": 1292,
+        "excluded": 229,
+        "added_buffer_candidates": 6
+    },
+    {
+        "design": "alu32",
+        "run": "u50_d065",
+        "placement_cells": 1521,
+        "final_cells": 3334,
+        "matched_sizing_labels": 1292,
+        "upsized": 0,
+        "downsized": 0,
+        "unchanged": 1292,
+        "excluded": 229,
+        "added_buffer_candidates": 6
+    },
+    {
+        "design": "gcd",
+        "run": "base",
+        "placement_cells": 489,
+        "final_cells": 945,
+        "matched_sizing_labels": 412,
+        "upsized": 58,
+        "downsized": 2,
+        "unchanged": 352,
+        "excluded": 75,
+        "added_buffer_candidates": 18
+    }
+]
