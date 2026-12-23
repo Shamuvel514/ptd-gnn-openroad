@@ -1,0 +1,4 @@
+Method,worst_setup_slack_ns,wns_ns,tns_ns,setup_violation_count,hold_violation_count,stdcell_area_um2,routed_wl_um,grt_wl_um,drc,grt_overflow,cugr_total_congestion,nvp
+Baseline ORFS,2.80409,0.0,0.0,0,0,10217.3,45359.0,66447.0,0,N/A,0.0,N/A
+Timing BO,2.96794,0.0,0.0,0,0,10298.6,44243.0,63804.0,0,N/A,0.0,N/A
+Timing + Routing BO,2.9584,0.0,0.0,0,0,10298.6,44158.0,63514.0,0,N/A,0.0,N/A

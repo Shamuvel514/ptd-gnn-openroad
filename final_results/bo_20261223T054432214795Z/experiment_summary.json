@@ -1,0 +1,28 @@
+{
+  "baseline_trial": 0,
+  "timing_trial": 4,
+  "routing_trial": 7,
+  "timing_parameters": {
+    "CORE_UTILIZATION": 30,
+    "PLACE_DENSITY": 0.65,
+    "SETUP_SLACK_MARGIN": 2.5
+  },
+  "routing_parameters": {
+    "CORE_UTILIZATION": 30,
+    "PLACE_DENSITY": 0.65,
+    "SETUP_SLACK_MARGIN": 2.5,
+    "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE": 0.1
+  },
+  "routing_control": "GLOBAL_ROUTE_CUGR_ADJUSTMENT_SCALE",
+  "clock_ns": 10.0,
+  "constraints": {
+    "max_area_ratio": 1.1,
+    "routing_ws_tolerance_ns": 0.05
+  },
+  "tool_version": "26Q4-2853-g93e80ffb10",
+  "orfs_commit": "21789efbe81c8dc6da2a183d4a783cd0d28e4405",
+  "project_commit": "d9628601dca61e72d721d7f4d6d117dba4128f14",
+  "config_sha256": "288361fe1e63f88b40c4856823a50759a67db441dbdf895de4f93913188c2594",
+  "sdc_sha256": "909d6a56eaa48ce026458bda8fedbd1e95329a1b5b288dea91ffa9b00e5a05b9",
+  "scope": "Bayesian optimization only"
+}

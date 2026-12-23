@@ -1,0 +1,14 @@
+\begin{table*}[t]
+\centering
+\caption{Measured two-stage Bayesian optimization in SKY130HD ORFS}
+\label{tab:bo_ppa}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Method & WS (ns) & TNS (ns) & Setup viol. & Area ($\mu$m$^2$) & Route WL ($\mu$m) & GRT WL ($\mu$m) & GRT overflow & CUGR cong. & DRC \\
+\midrule
+Baseline (fresh ORFS) & 2.8041 & 0 & 0 & 10217.3 & 45359 & 66447 & -- & 0 & 0 \\
+Stage 1 selected (timing BO) & 2.9679 & 0 & 0 & 10298.6 & 44243 & 63804 & -- & 0 & 0 \\
+Stage 2 selected (timing + routing BO) & 2.9584 & 0 & 0 & 10298.6 & 44158 & 63514 & -- & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table*}

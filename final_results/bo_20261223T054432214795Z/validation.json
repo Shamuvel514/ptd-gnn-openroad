@@ -1,0 +1,68 @@
+[
+  {
+    "trial": 0,
+    "phase": "baseline",
+    "status": "verified",
+    "runtime_s": 509.87
+  },
+  {
+    "trial": 1,
+    "phase": "timing",
+    "status": "verified",
+    "runtime_s": 1022.7
+  },
+  {
+    "trial": 2,
+    "phase": "timing",
+    "status": "verified",
+    "runtime_s": 392.22
+  },
+  {
+    "trial": 3,
+    "phase": "timing",
+    "status": "verified",
+    "runtime_s": 434.93
+  },
+  {
+    "trial": 4,
+    "phase": "timing",
+    "status": "verified",
+    "runtime_s": 502.14
+  },
+  {
+    "trial": 5,
+    "phase": "timing",
+    "status": "verified",
+    "runtime_s": 458.98
+  },
+  {
+    "trial": 6,
+    "phase": "timing",
+    "status": "verified",
+    "runtime_s": 477.28
+  },
+  {
+    "trial": 7,
+    "phase": "routing",
+    "status": "verified",
+    "runtime_s": 506.28
+  },
+  {
+    "trial": 8,
+    "phase": "routing",
+    "status": "verified",
+    "runtime_s": 432.04
+  },
+  {
+    "trial": 9,
+    "phase": "routing",
+    "status": "verified",
+    "runtime_s": 562.06
+  },
+  {
+    "trial": 10,
+    "phase": "routing",
+    "status": "verified",
+    "runtime_s": 564.81
+  }
+]
