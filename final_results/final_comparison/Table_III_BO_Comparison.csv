@@ -1,0 +1,6 @@
+Method,Trial,Slack_ns,Timing_gain_pct,Detailed_WL_um,Detailed_WL_reduction_pct,Global_WL_um,Global_WL_reduction_pct,Area_um2,Area_overhead_pct,WNS,TNS,DRC
+Baseline ORFS,0,2.80409,0.0,45359.0,-0.0,66447.0,-0.0,10217.3,0.0,0.0,0.0,0
+Original Timing BO,4,2.96794,5.84,44243.0,2.46,63804.0,3.98,10298.6,0.8,0.0,0.0,0
+Original Timing Routing BO,7,2.9584,5.5,44158.0,2.65,63514.0,4.41,10298.6,0.8,0.0,0.0,0
+Timing Priority BO,10,2.98686,6.52,44158.0,2.65,64163.0,3.44,10298.6,0.8,0.0,0.0,0
+Balanced BO (Timing Phase),5,2.86887,2.31,43669.0,3.73,63438.0,4.53,10231.1,0.14,0.0,0.0,0

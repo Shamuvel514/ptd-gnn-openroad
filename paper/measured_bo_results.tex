@@ -1,0 +1,53 @@
+\section{Measured Bayesian Optimization Extension}
+
+The completed experiments evaluate measurement-driven
+Bayesian optimization independently of the proposed
+multi-task GNN architecture using SKY130HD and ORFS.
+
+\subsection{ALU32 Results}
+
+Eleven completed trials were evaluated.
+The baseline worst setup slack was 2.80409 ns.
+
+The timing-priority configuration achieved
+2.98686 ns, corresponding to a 6.52\% improvement.
+
+The balanced configuration achieved 2.86887 ns,
+a detailed wirelength of 43669 micrometers,
+and a global wirelength of 63438 micrometers.
+Relative to the baseline, these represent
+2.31\% higher worst setup slack,
+3.73\% lower detailed wirelength,
+and 4.53\% lower global wirelength,
+with 0.14\% standard-cell area overhead.
+
+Both selected configurations recorded zero
+setup, hold, and DRC violations.
+
+\subsection{GCD Results}
+
+Ten successful trials were recorded from eleven attempts.
+The selected timing and routing configuration improved
+worst setup slack from approximately -1.229 ns
+to -1.1876 ns and reduced setup violations from 69 to 62.
+Detailed wirelength decreased from 7331 to 7328
+micrometers, while global wirelength and cell area increased.
+Timing closure was not achieved.
+
+\subsection{GNN Pilot Evaluation}
+
+The physical-feature two-head pilot achieved
+seen-design macro-F1 scores of 0.5620 for target
+drive rank, 0.3886 for resize action, and 0.5161
+for positive buffer stages.
+The unseen ALU32 target-drive-rank macro-F1
+was 0.1826. Other unavailable metrics remain unreported.
+
+\subsection{Scope and Limitations}
+
+The measured improvements establish BO performance
+relative to the corresponding ORFS baselines.
+They do not establish the performance of the complete
+GNN-guided BO framework or superiority over published
+commercial-tool baselines.
+Independent full-model validation remains incomplete.

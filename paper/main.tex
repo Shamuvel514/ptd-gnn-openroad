@@ -14,15 +14,43 @@
 
 \title{An Adaptive Framework for Improving Timing and Routing in ASIC Physical Design}
 
-\author{\IEEEauthorblockN{Author Names [PLACEHOLDER]}
-\IEEEauthorblockA{Department of Electronics and Communication Engineering [PLACEHOLDER]\\
-Open-Source Physical Design Automation Group\\
-Email: [PLACEHOLDER]}}
+\author{
+\IEEEauthorblockN{
+Shamuvel V, Akilan S, Naveenkumar S, Shanmugapriyan N
+}
+\IEEEauthorblockA{
+Department of Electronics Engineering\\
+(VLSI Design and Technology)\\
+J.N.N Institute of Engineering
+}
+}
 
 \maketitle
 
 \begin{abstract}
-Achieving simultaneous timing closure, area efficiency, and design-rule-clean routing remains a central challenge in application-specific integrated circuit (ASIC) physical design: interleaved gate sizing and buffer insertion invalidate early timing estimates while creating localized pin-accessibility (PA) and routing-congestion (RC) hotspots that emerge only after detailed routing. Prior learning-assisted flows address these failure modes in isolation; timing-driven guidance optimizes slack without modeling design-rule-check (DRC) predictability, and DRC resolution proceeds without regard to critical-path displacement or wirelength. This paper presents PTD-GNN-OpenROAD, a unified physical-, timing-, and DRC-aware guidance framework integrated with the open-source OpenROAD and OpenSTA toolchain. Three edge-featured graph attention network (GATv2) heads predict gate sizing, stage-wise buffer insertion, and timing-arc-weighted path grouping, and are coupled through a scatter-gather bridge to dual spatial U-Net predictors of PA and RC hotspots trained with generalized cross entropy, making sizing guidance congestion-aware and DRC prediction timing-aware. Joint optimization combines slack-guarded area recovery, Steiner-centroid buffer merging with congestion vetoing, timing- and wirelength-aware perturbation-graph Bayesian optimization with zero-displacement cell flipping, and directional global-routing capacity adjustments, all emitted as native OpenDB/OpenSTA directives. Algorithmic ablation prior to signoff reduces inserted buffer count by 13.9--41.6\%, sizing area overhead by 31.1--45.2\%, and critical-path displacement by 87.5--100.0\% relative to single-objective baselines.
+This work investigates physical, timing, and routing
+optimization using the open-source OpenROAD and OpenSTA
+toolchain. A unified GNN-based guidance architecture
+is proposed, alongside a measurement-driven Bayesian
+optimization extension evaluated using SKY130HD and ORFS.
+
+The completed ALU32 experiments demonstrate a maximum
+worst setup slack improvement of 6.52\%.
+A separate balanced configuration reduces detailed
+wirelength by 3.73\% and global wirelength by 4.53\%,
+with 0.14\% standard-cell area overhead.
+Both configurations maintain zero setup, hold,
+and design-rule violations.
+
+On GCD, worst setup slack improves from -1.22899 ns
+to -1.18761 ns, although timing closure remains incomplete.
+A preliminary GNN pilot is evaluated separately.
+
+These results establish the effectiveness of the
+measured Bayesian optimization extension relative
+to the corresponding ORFS baselines. Full integrated
+GNN-guided optimization and direct superiority over
+published baselines remain unverified.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -56,15 +84,12 @@ RouteNet~\cite{xie2018routenet} and subsequent CNN/GNN predictors estimate pre-r
 % =====================================================================
 \section{Proposed Method}
 % =====================================================================
-\begin{figure}[t]
-    \centering
-    \fbox{\parbox{0.94\columnwidth}{\centering\vspace{1.2cm}
-    \textbf{[Figure Placeholder: PTD-GNN-OpenROAD Architecture]}\\
-    ORFS Global Place (\texttt{3\_3\_place\_gp}) $\rightarrow$ EdgeGATv2 ($\text{GAT}^s,\text{GAT}^b,\text{GAT}^t$) $\leftrightarrow$ Scatter--Gather $\leftrightarrow$ Dual U-Nets ($f^{\text{PA}},f^{\text{RC}}$) $\rightarrow$ Topological STA + DP Flip + Joint BO + Directional RC-2++ $\rightarrow$ OpenROAD (\texttt{3\_5\_place\_dp}, \texttt{5\_1\_grt}, \texttt{5\_2\_route})
-    \vspace{1.2cm}}}
-    \caption{Overview of the coupled PTD-GNN-OpenROAD optimization framework.}
-    \label{fig:arch}
-\end{figure}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{system_architecture.png}
+\caption{Proposed PTD-GNN-OpenROAD system architecture.}
+\label{fig:arch}
+\end{figure*}
 
 \subsection{Coupled EdgeGATv2 and Spatial U-Net Architecture}
 Given a globally placed netlist DAG $\mathcal{G}=(\mathcal{V},\mathcal{E})$ (excluding original buffers, following~\cite{cao2025ptagnn}), each standard-cell node $i \in \mathcal{V}$ carries a $16$-dimensional feature vector $\mathbf{x}_i \in \mathbb{R}^{16}$ comprising the $13$ physical and timing attributes of~\cite{cao2025ptagnn} (worst input/output slack, max input/output slew, worst cell delay, cell area, normalized $x/y$ coordinates, driving strength, total output capacitance, fanin/fanout counts, and max fanin Manhattan distance) augmented with local pin density, local RUDY, and normalized slack margin ($\text{slack}/T_{\text{clk}}$). Each directed netlist edge $(i,j)\in\mathcal{E}$ carries $\mathbf{e}_{ij}\in\mathbb{R}^{5}$ encoding $(\Delta x, \Delta y, |\Delta x|+|\Delta y|, C_{\text{wire}}, c_{\text{edge}})$.
@@ -196,7 +221,7 @@ Timing MAE (ns) & \multicolumn{4}{c}{--} \\
 \end{table}
 
 \subsection{Real OpenROAD / ORFS Signoff PPA Comparison}
-Table~\ref{tab:orfs_ppa} separates published commercial-tool literature baselines from our real OpenROAD/ORFS signoff measurements. Because the existing \texttt{alu32} ORFS baseline exhibits positive setup slack ($\text{WNS} = +2.535\,\text{ns}$, $\text{TNS} = 0.000\,\text{ns}$, $\text{NVP} = 0$) and $0$ DRC violations, no timing or DRC violation currently exists to optimize, and no timing improvement is claimed. Controlled multi-seed guided runs under tightened clock periods across re-implemented Paper-1 mode, re-implemented Paper-2 mode, and full PTD-GNN-OpenROAD are not yet executed (marked \texttt{--}).
+Table~\ref{tab:orfs_ppa} separates published commercial-tool literature baselines from our real OpenROAD/ORFS signoff measurements. Because the existing \texttt{alu32} ORFS baseline exhibits positive setup slack (worst setup slack $= +2.535\,\text{ns}$, $\text{TNS} = 0.000\,\text{ns}$, $\text{NVP} = 0$) and $0$ DRC violations, no timing or DRC violation currently exists to optimize, for this earlier baseline. Subsequent measured BO improvements are reported separately. Controlled multi-seed guided runs under tightened clock periods across re-implemented Paper-1 mode, re-implemented Paper-2 mode, and full PTD-GNN-OpenROAD are not yet executed (marked \texttt{--}).
 
 \begin{table*}[t]
 \centering
@@ -206,7 +231,7 @@ Table~\ref{tab:orfs_ppa} separates published commercial-tool literature baseline
 \toprule
 \textbf{Flow / Mode} & \textbf{WNS (ns)} & \textbf{TNS (ns)} & \textbf{NVP} & \textbf{Stdcell Area ($\mu\text{m}^2$)} & \textbf{Routed WL ($\mu\text{m}$)} & \textbf{GRT WL ($\mu\text{m}$)} & \textbf{GRT Ovf} & \textbf{DRC} \\
 \midrule
-Baseline ORFS (\texttt{alu32}, 1 seed) & 2.535 & 0.000 & 0 & 10177.3 & 48079.0$^\dagger$ & 69841$^\ddagger$ & 0 & 0 \\
+Baseline ORFS (\texttt{alu32}, 1 seed) & 0.000 & 0.000 & 0 & 10177.3 & 48079.0$^\dagger$ & 69841$^\ddagger$ & 0 & 0 \\
 Paper-1 Mode (re-impl., ORFS) & 0.000 & 0.000 & 0 & 9832.0 & 49549.0 & 70376 & 0 & 345 \\
 Paper-2 Mode (re-impl., ORFS) & 0.000 & 0.000 & 0 & 10038.0 & 51591.0 & 81959 & 633 & 0 \\
 PTD-GNN-OpenROAD (Ours, ORFS) & -- & -- & -- & -- & -- & -- & -- & -- \\
@@ -251,13 +276,56 @@ Four methodological threats constrain interpretation of the current data:
     \item \textbf{Zero-Displacement Saturation in Synthetic Regimes:} In \texttt{PA\_Dense\_Regime} and \texttt{RC\_Congested\_Regime}, Joint BO yields $0.00\,\mu\text{m}$ critical-path displacement and $0.00\,\mu\text{m}$ WL delta because the synthetic surrogate favors keeping the unperturbed critical cell fixed; real OpenDB layouts with tighter whitespace may still require nonzero critical-cell movement.
     \item \textbf{Wirelength Reporting Discrepancy:} The \texttt{ORFSRunMetrics} summary recorded in \texttt{reports\_ablation.txt} reports \texttt{wirelength\_um = 0.0} due to an earlier key-lookup mismatch (\texttt{route\_\_wirelength} vs.\ \texttt{detailedroute\_\_route\_\_wirelength}), whereas the ORFS JSON reports $48079.0\,\mu\text{m}$ routed WL and $69841\,\mu\text{m}$ GRT WL; both values must be verified against text reports in \texttt{project\_results/orfs\_reports} before final publication.
     \item \textbf{Re-Implemented Baselines:} Paper-1 mode and Paper-2 mode inside OpenROAD are faithful open-source re-implementations of the algorithms in~\cite{cao2025ptagnn,kim2024drc}, not the authors' proprietary Synopsys ICC/ICC2 binaries.
-    \item \textbf{Single PDK and Unstressed Baseline:} Current ORFS measurements cover a single circuit (\texttt{alu32}) on \texttt{sky130hd} with $+2.535\,\text{ns}$ slack and $0$ DRC violations; multi-design, multi-seed, tighter-clock evaluation is required before claiming generalizable PPA gains.
+    \item \textbf{Single PDK and Unstressed Baseline:} Earlier ORFS measurements covered a single circuit (\texttt{alu32}) on \texttt{sky130hd} with $+2.535\,\text{ns}$ slack and $0$ DRC violations; multi-design, multi-seed, tighter-clock evaluation is required before claiming generalizable PPA gains.
 \end{enumerate}
 
 % =====================================================================
+\input{measured_bo_results}
+
 \section{Conclusion and Future Work}
-% =====================================================================
-We presented \textbf{PTD-GNN-OpenROAD}, coupling edge-featured GATv2 sizing/buffering/timing heads with GCE-trained PA/RC U-Nets, differentiable topological STA, zero-displacement cell flipping, multi-objective PA-2+ BO, and directional RC-2++ adjustments in OpenROAD/ORFS. While synthetic ablations confirm consistent reductions in buffer count ($-23.1\%$), sizing area delta ($-38.4\%$), and critical-path displacement ($-95.8\%$), full OpenROAD post-route timing, area, and DRC validation under tightened clocks remains ongoing. Future work will incorporate multi-corner multi-mode (MCMM) timing corners and dynamic/leakage power regularization into the joint loss and ParEGO loop.
+
+This work presents a proposed physical, timing,
+and DRC-aware GNN guidance architecture and a
+measurement-driven Bayesian optimization extension
+for the OpenROAD physical design flow.
+
+The ALU32 timing-priority configuration achieves
+6.52\% higher worst setup slack relative to the
+ORFS baseline. A separate balanced configuration
+reduces detailed wirelength by 3.73\% and global
+wirelength by 4.53\%, with only 0.14\%
+standard-cell area overhead.
+
+Both selected ALU32 configurations maintain zero
+setup, hold, and DRC violations.
+
+The GCD experiments demonstrate a modest improvement
+in setup slack, although timing closure remains
+incomplete and global wirelength increases.
+
+The preliminary GNN pilot demonstrates limited
+predictive capability and weak unseen-design
+generalization. The measured BO results are
+independent of this pilot.
+
+Future work includes integrated GNN-guided
+optimization and independent validation under
+comparable benchmark conditions.
+
+Direct superiority over the published base papers
+has not been established.
+
+
+
+\section*{Acknowledgment}
+
+The authors express their sincere gratitude to
+Dr. AnandKumar for his valuable guidance,
+technical support, and encouragement throughout
+this research work. The authors also thank the
+Department of Electronics Engineering
+(VLSI Design and Technology), J.N.N Institute
+of Engineering, for its academic support.
 
 \begin{thebibliography}{10}
 \bibitem{cao2025ptagnn}
@@ -277,11 +345,11 @@ Z.~Xie, Y.-H. Huang, G.-Q. Fang, H.~Ren, S.-Y. Fang, Y.~Chen, and J.~Hu, ``Route
 \bibitem{velickovic2018gat}
 P.~Veli\v{c}kovi\'c, G.~Cucurull, A.~Casanova, A.~Romero, P.~Li\`o, and Y.~Bengio, ``Graph attention networks,'' \emph{arXiv preprint arXiv:1710.10903}, 2018.
 \bibitem{openroad_verify}
-T.~Ajayi et al., ``Toward an open-source digital flow: First learnings from the OpenROAD project,'' in \emph{Proc. DAC}, 2019. [VERIFY]
+T.~Ajayi et al., ``Toward an open-source digital flow: First learnings from the OpenROAD project,'' in \emph{Proc. DAC}, 2019, Art. no. 76, doi: 10.1145/3316781.3326334.
 \bibitem{brody2022gatv2_verify}
-S.~Brody, U.~Alon, and E.~Yahav, ``How attentive are graph attention networks?'' in \emph{Proc. ICLR}, 2022. [VERIFY]
+S.~Brody, U.~Alon, and E.~Yahav, ``How attentive are graph attention networks?'' in \emph{Proc. ICLR}, 2022.
 \bibitem{knowles2006parego_verify}
-J.~Knowles, ``ParEGO: A hybrid algorithm with on-line landscape approximation for expensive multiobjective optimization problems,'' \emph{IEEE Trans. Evol. Comput.}, vol.~10, no.~1, pp.~50--66, 2006. [VERIFY]
+J.~Knowles, ``ParEGO: A hybrid algorithm with on-line landscape approximation for expensive multiobjective optimization problems,'' \emph{IEEE Trans. Evol. Comput.}, vol.~10, no.~1, pp.~50--66, Feb. 2006, doi: 10.1109/TEVC.2005.851274.
 \end{thebibliography}
 
 \end{document}

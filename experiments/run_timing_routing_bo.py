@@ -17,6 +17,7 @@ import random
 import re
 import shutil
 import subprocess
+import signal
 import time
 from datetime import datetime, timezone
 
@@ -158,7 +159,27 @@ class Flow:
         start=time.monotonic()
         try:
             with (folder/"make_finish.log").open("w") as f:
-                completed=subprocess.run(command,stdout=f,stderr=subprocess.STDOUT)
+                limit = int(os.environ.get("PTD_TRIAL_TIMEOUT", "7200"))
+                with subprocess.Popen(
+                    command,
+                    stdout=f,
+                    stderr=subprocess.STDOUT,
+                    start_new_session=True
+                ) as proc:
+                    try:
+                        proc.wait(timeout=limit)
+                    except (subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
+                        try:
+                            os.killpg(proc.pid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                        proc.wait()
+                        if isinstance(exc, KeyboardInterrupt):
+                            raise
+                        raise RuntimeError(
+                            f"Trial exceeded {limit} seconds"
+                        ) from exc
+                    completed = proc
             result["returncode"]=completed.returncode
             if completed.returncode:raise RuntimeError(f"make finish exited {completed.returncode}")
             if not (dirs["results"]/"6_final.odb").is_file() or (dirs["results"]/"6_final.odb").stat().st_size==0:raise RuntimeError("Missing final ODB")

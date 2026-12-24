@@ -116,3 +116,35 @@ Use an existing ORFS installation with SKY130HD and the project Python environme
 - Original full multi-task GNN: complete labelled evaluation pending.
 
 The current figures do not establish full-model performance or foundry signoff. Base-paper results obtained under other conditions are not directly comparable.
+
+
+## Final Measured Optimization Results
+
+| Configuration | Slack gain | Detailed WL reduction | Global WL reduction | Area overhead |
+|---|---:|---:|---:|---:|
+| Timing priority | 6.52% | 2.65% | 3.44% | 0.80% |
+| Balanced optimization | 2.31% | 3.73% | 4.53% | 0.14% |
+
+These are separate measured ALU32 configurations
+compared with the ORFS baseline.
+
+### Final Tables
+
+- [GNN Pilot - Table II](final_results/final_comparison/Table_II_GNN_Pilot.csv)
+- [BO Comparison - Table III](final_results/final_comparison/Table_III_BO_Comparison.csv)
+
+### Final Research Graphs
+
+![Timing](final_results/final_comparison/graphs/timing.png)
+
+![Detailed routing](final_results/final_comparison/graphs/detailed_routing.png)
+
+![Global routing](final_results/final_comparison/graphs/global_routing.png)
+
+![Area](final_results/final_comparison/graphs/area.png)
+
+### Research Limitations
+
+The full GNN-guided optimization has not been
+experimentally validated. Direct superiority over
+the base papers has not been established.
