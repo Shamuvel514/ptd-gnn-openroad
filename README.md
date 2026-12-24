@@ -1,18 +1,100 @@
+<div align="center">
+
 # PTD-GNN-OpenROAD
 
-**An Adaptive Framework for Improving Timing and Routing in ASIC Physical Design**
+<sub>An Adaptive Framework for Improving Timing and Routing in ASIC Physical Design</sub>
 
-Python · PyTorch · OpenROAD / OpenSTA / OpenDB · ORFS · SKY130HD · WSL2
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![OpenROAD](https://img.shields.io/badge/OpenROAD-15375B?style=for-the-badge&logo=openroad&logoColor=white)](https://theopenroadproject.org/)
+[![OpenSTA](https://img.shields.io/badge/OpenSTA-1F6F61?style=for-the-badge&logoColor=white)](https://github.com/The-OpenROAD-Project/OpenSTA)
+[![OpenDB](https://img.shields.io/badge/OpenDB-15375B?style=for-the-badge&logoColor=white)](https://github.com/The-OpenROAD-Project/OpenDB)
+[![ORFS](https://img.shields.io/badge/ORFS-2F74C0?style=for-the-badge&logoColor=white)](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts)
+[![SKY130HD](https://img.shields.io/badge/SKY130HD-7A5AF8?style=for-the-badge&logoColor=white)](https://github.com/google/skywater-pdk)
+[![WSL2](https://img.shields.io/badge/WSL2-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://learn.microsoft.com/windows/wsl/)
+
+</div>
+
+---
 
 ## Overview
 
-A research framework combining circuit graph representations with measurement-driven, two-stage Bayesian optimization for timing and routing quality. The completed ALU32 BO-only experiment is distinct from the original multi-task GNN and the independent graph-guided extension.
+This research framework combines circuit graph representations with measurement-driven, two-stage Bayesian optimization. It targets timing and routing quality in ASIC physical design. The completed ALU32 BO-only workflow is distinct from the original multi-task GNN and the independent graph-guided extension.
 
 ## System Architecture
 
-![System architecture](docs/images/system_architecture.png)
+```mermaid
+flowchart TB
+    subgraph IN["Inputs"]
+        A["RTL + SDC + SKY130HD<br/>Design and technology inputs"]
+    end
 
-[Download vector architecture](docs/images/system_architecture.svg)
+    subgraph FLOW["OpenROAD Flow"]
+        B["OpenROAD Flow Scripts<br/>Synthesis / floorplan / global placement"]
+    end
+
+    subgraph EXTRACT["Data extraction"]
+        C["Baseline QoR<br/>Measured ALU32 baseline"]
+        D["OpenDB graph extraction<br/>Cell-net graph and baseline features"]
+    end
+
+    subgraph OPT["Optimisation"]
+        E["Stage 1: timing BO<br/>Utilization / density / slack margin"]
+        F["Stage 2: routing BO<br/>Routing adjustment and constraints"]
+        G["Graph-level QoR surrogate<br/>GNN and MLP comparator"]
+        H["GNN-guided two-stage BO<br/>Ranked candidates and Bayesian search"]
+    end
+
+    subgraph VERIFY["Verification and results"]
+        I["OpenROAD physical verification<br/>Setup slack / WNS / TNS / routing / area / DRC"]
+        J["Research outputs<br/>Tables / plots / evidence / manuscript"]
+    end
+
+    subgraph OUT["Research tracks"]
+        K["Verified BO-only results"]
+        L["GNN-guided research extension"]
+        M["Original multi-head PTD-GNN: separate sizing, buffering and spatial research"]
+    end
+
+    A --> B
+    B --> C
+    B --> D
+    C --> E
+    E --> F
+    D --> G
+    G --> H
+    F --> I
+    H --> I
+    I --> J
+
+    classDef navy fill:#15375b,stroke:#15375b,color:#ffffff
+    classDef green fill:#dcfce7,stroke:#15803d,color:#111827
+    classDef blue fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef slate fill:#f1f5f9,stroke:#cbd5e1,color:#111827
+    classDef muted fill:#ffffff,stroke:#cbd5e1,color:#334155
+
+    class B,J navy
+    class C,E,F,K green
+    class D,G,H,L blue
+    class A,I,M muted
+```
+
+*The diagram separates the measured BO workflow from the independent graph-guided research extension.*
+
+1. **Inputs:** Supply the RTL, constraints and SKY130HD technology data to the flow.
+2. **OpenROAD Flow:** Run synthesis, floorplanning and global placement through OpenROAD Flow Scripts.
+3. **Data extraction:** Measure baseline QoR and extract the cell-net graph and baseline features.
+4. **Optimisation:** Search timing and routing parameters and compare graph-level QoR with GNN and MLP models.
+5. **Verification and results:** Re-run OpenROAD physical verification and collect tables, plots, evidence and manuscript outputs.
+
+<details>
+<summary>Original architecture diagram</summary>
+
+![Original system architecture](docs/images/system_architecture.png)
+
+[Download original vector architecture](docs/images/system_architecture.svg)
+
+</details>
 
 ## Methodology
 
